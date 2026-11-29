@@ -387,12 +387,12 @@ footer a:hover { color: var(--fg); }
       <div class="section-head"><div><h2 id="faq-h">Questions</h2></div></div>
       <div class="faq">
         <div>
-          <details><summary>Where are the files installed?</summary><p>Revit add-ins go to <code>%APPDATA%\Autodesk\Revit\Addins\&lt;year&gt;</code>. The ETABS Toolkit, File Renamer Pro, SD Labeller and Lisp Injector go to <code>%LOCALAPPDATA%\Programs</code>. Struct Helper PC is portable and runs from wherever you unzip it.</p></details>
+          <details><summary>Where are the files installed?</summary><p>Revit add-ins go to <code>%APPDATA%\Autodesk\Revit\Addins\&lt;year&gt;</code>. The ETABS Toolkit, File Renamer Pro, SD Labeller and Lisp Injector go to <code>%LOCALAPPDATA%\Programs</code>. Lisp Bar is an AutoCAD add-in in <code>%APPDATA%\Autodesk\ApplicationPlugins</code>. Struct Helper PC is portable and runs from wherever you unzip it.</p></details>
           <details><summary>How do I update a tool?</summary><p>Download the newer setup file and run it over the old version. Your activation key and settings are kept.</p></details>
           <details><summary>How do I remove a tool?</summary><p>Open Windows Settings, then Apps, then Installed apps. Find the SADA tool and choose Uninstall. Close Revit first.</p></details>
         </div>
         <div>
-          <details><summary>Which tools need an activation key?</summary><p>Struct, Steel and Arch are activated separately. The Parapet Tool uses the Struct key. The ETABS Toolkit, File Renamer Pro, SD Labeller, Lisp Injector and the Struct Helper apps need no key.</p></details>
+          <details><summary>Which tools need an activation key?</summary><p>Struct, Steel and Arch are activated separately. The Parapet Tool uses the Struct key. The ETABS Toolkit, File Renamer Pro, SD Labeller, Lisp Injector, Lisp Bar and the Struct Helper apps need no key.</p></details>
           <details><summary>Why does Windows SmartScreen warn me?</summary><p>SmartScreen warns about setup files that are not yet widely downloaded. Choose More info, then Run anyway. You can confirm the file is genuine by checking its SHA-256, shown under Install details on each tool.</p></details>
           <details><summary>How do I check a download?</summary><p>In PowerShell run <code>Get-FileHash .\SetupFile.exe</code>. The hash it prints must match the SHA-256 listed for that tool.</p></details>
         </div>
@@ -434,10 +434,10 @@ var GROUPS = [
   { id: "apps", label: "Desktop & mobile" }
 ];
 var ITEMS = [
-  { name: "SADA Struct Toolbox", group: "revit", icon: "struct", kind: "Revit add-in for concrete", file: "SADA_Struct_Toolbox_Setup.exe", size: "85.0 MB", version: "2026.11.29",
-    desc: "Automatic dimensions for columns, beams, grids and foundations, plus column, wall and beam selectors with a plan alignment check, drawing spell check, Link Builder, batch export and model checks.",
+  { name: "SADA Struct Toolbox", group: "revit", icon: "struct", kind: "Revit add-in for concrete", file: "SADA_Struct_Toolbox_Setup.exe", size: "85.0 MB", version: "2026.11.29.2",
+    desc: "Automatic dimensions for columns, beams, grids and foundations, plus column, wall and beam selectors with a plan alignment check, drawing spell check, Link Builder, batch export and model checks. New: AI Chat inside Revit (Claude, OpenAI Codex or Google Gemini work on the open model, changes only when you allow them) and The IDier, which finds any element of the model and its loaded links by ID, mark, type, level or any parameter value, then selects and zooms to it.",
     compat: ["Revit 2023 to 2027"], where: "%APPDATA%\\Autodesk\\Revit\\Addins\\<year>",
-    sha: "4f711bd1c977e85d9a1b9e85119fd8177afc8ed5f7d0d187d0c052ce7cb6c7a0", tag: "struct-v2026.11.29", badge: "Updated" },
+    sha: "46946975bac69ba779e59acb3a8f40a24ba09515fb9f86334d0ec490a06ad6e4", tag: "struct-v2026.11.29.2", badge: "Updated" },
   { name: "SADA Steel Toolbox", group: "revit", icon: "steel", kind: "Revit add-in for steel", file: "SADA_Steel_Toolbox_Setup.exe", size: "2.5 MB", version: "1.0.0",
     desc: "Centreline dimensions, piece marks, steel takeoff, member checks to AISC 360 and EC3, SAP2000 export and drawing spell check.",
     compat: ["Revit 2023 to 2027"], where: "%APPDATA%\\Autodesk\\Revit\\Addins\\<year>\\SADASteelToolbox",
@@ -462,6 +462,10 @@ var ITEMS = [
     desc: "Point it at your LISP folders to search every routine by name, command or what it does. Each file gets a plain-language description read from its code, and risky files such as LISP viruses are flagged. Star your favourites and they load into every drawing you open.",
     compat: ["Windows 10 / 11", "AutoCAD 2013+"], where: "%LOCALAPPDATA%\\Programs\\SADA Lisp Injector",
     sha: "89a121f7726da2378fb032c3d9377144519f2e04da34ba958b1bf36653f2d08b", badge: "New" },
+  { name: "SADA Lisp Bar", group: "apps", icon: "lisp", kind: "AutoCAD add-in for LISP", file: "SADA_Lisp_Bar_Setup.exe", size: "2.1 MB", version: "1.0.0",
+    desc: "Your LISP routines as real AutoCAD tools: a SADA LISP ribbon tab, a dockable tools palette and the LISP Studio window. Every tool gets a name, an icon, a description and how-to steps. Add LISP files and buttons while AutoCAD is running, no restart and no CUI editing.",
+    compat: ["Windows 10 / 11", "AutoCAD 2021 – 2024"], where: "%APPDATA%\\Autodesk\\ApplicationPlugins\\SadaLispBar.bundle",
+    sha: "a57ed0c150e71ac6cabc3f26ca16c2a94eac20bd42c92f013af70723e970c804", tag: "lispbar-v1.0.0", badge: "New" },
   { name: "SADA Struct Helper PC", group: "apps", icon: "calc", kind: "Windows app, portable", file: "SADA_Struct_Helper_PC_Portable.zip", size: "87.9 MB", version: "2.0.0", btn: "Download zip",
     desc: "Engineering calculator with equations, matrices, complex numbers and statistics, plus 26 structural tools for concrete, steel, foundations, loads and estimating. Unzip and run.",
     compat: ["Windows 10 / 11"], where: "Unzip anywhere and run \"SADAStruct Helper PC.exe\"",
@@ -525,13 +529,14 @@ ITEMS.forEach(function (a) {
 });
 // Extra search words per tool (features, file types and other words people type), not shown on the cards.
 var TAGS = {
-  "SADA Struct Toolbox": "concrete dimension dimensions columns beams grids foundations footings walls selector alignment spell check link builder batch export model checks rebar ribbon",
+  "SADA Struct Toolbox": "concrete dimension dimensions columns beams grids foundations footings walls selector alignment spell check link builder batch export model checks rebar ribbon ai chat assistant claude codex gemini antigravity mcp bridge idier id search find element links",
   "SADA Steel Toolbox": "steel dimensions piece marks takeoff quantities aisc ec3 eurocode member check sap2000 export spell",
   "SADA Arch Toolbox": "architecture rooms finishes doors windows marks elevations sheets walls cad lines excel enlarged plans model health",
   "SADA Parapet Tool": "parapet posts beams roof linked model",
   "SADA ETABS Toolkit": "etabs sap2000 s2k slabs beams bays connectivity analysis model",
   "SADA SD Labeller": "autocad key plan column sheet sd rft pdf lisp autolisp labels text tower",
   "SADA Lisp Injector": "autocad lisp autolisp lsp fas vlx routines commands favourite favourites favorite favorites autoload auto load startup appload acaddoc every drawing search description virus civil 3d",
+  "SADA Lisp Bar": "autocad lisp autolisp lsp fas vlx add-in addin plugin ribbon tab buttons palette toolbar studio commands routines description macro",
   "SADA Struct Helper PC": "calculator scientific equations matrices complex statistics concrete steel foundations loads estimating portable zip",
   "SADA Struct Helper Android": "phone mobile apk calculator pdf reports ai gemini android",
   "File Renamer Pro": "rename renamer files drawings bulk batch sheet numbers parts undo preview",
