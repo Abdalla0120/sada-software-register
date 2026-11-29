@@ -135,6 +135,18 @@ section { scroll-margin-top: 80px; }
 .search input { width: 100%; height: 42px; font: 14px var(--font-sans); padding: 0 12px 0 36px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 10px; }
 .search input::placeholder { color: var(--muted); }
 .search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+[hidden] { display: none !important; } /* .tool is display:flex, which otherwise beats the hidden attribute */
+.top-search { position: relative; flex: 0 0 230px; }
+.top-search input { width: 100%; height: 36px; font: 13.5px var(--font-sans); padding: 0 34px 0 32px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 9px; }
+.top-search input::placeholder { color: var(--muted); }
+.top-search svg { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+.top-search kbd { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font: 11px var(--font-mono); color: var(--muted); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; pointer-events: none; }
+.top-search input:focus + kbd, .top-search input:not(:placeholder-shown) + kbd { display: none; }
+.search input[type="search"]::-webkit-search-cancel-button, .top-search input::-webkit-search-cancel-button { cursor: pointer; }
+.result { margin: -6px 0 16px; font-size: 13.5px; color: var(--muted); }
+.result strong { color: var(--fg); font-weight: 600; }
+.linkbtn { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.tool mark { background: color-mix(in srgb, var(--accent) 16%, transparent); color: inherit; border-radius: 3px; padding: 0 1px; }
 
 /* tool cards */
 .tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
@@ -194,6 +206,7 @@ footer a:hover { color: var(--fg); }
 @media (max-width: 760px) {
   .tools, .faq { grid-template-columns: minmax(0, 1fr); }
   .nav a:not(.keep) { display: none; }
+  .top-search { display: none; }
   .search { margin-left: 0; flex: 1 1 100%; }
   .band { padding-block: 48px; }
   .section-head h2 { font-size: 26px; }
@@ -206,6 +219,23 @@ footer a:hover { color: var(--fg); }
   .pv-panel.opt { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .tool, .btn { transition: none; } }
+/* Password-protected download (SADA Download): the file is decrypted in the browser. */
+.lock { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; }
+.lock input { flex: 1 1 160px; min-width: 0; height: 40px; font: 14px var(--font-sans); padding: 0 12px; border: 1px solid var(--line-strong); background: var(--bg); color: var(--fg); border-radius: 8px; }
+.lock input::placeholder { color: var(--muted); }
+.lock .btn-primary { flex: 0 1 auto; }
+.lock-msg { width: 100%; min-height: 1.2em; font-size: 13px; color: var(--muted); }
+.lock-msg.bad { color: #d64545; }
+.lock-src { font-size: 13px; color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; font-family: inherit; }
+.lock-src:hover { color: var(--fg); }
+.older { width: 100%; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 8px; }
+.older summary { cursor: pointer; }
+.older summary:hover { color: var(--fg); }
+.older ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+.older li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; min-width: 0; }
+.older-v { color: var(--fg); min-width: 7em; }
+.older-sha { flex-basis: 100%; font-size: 11px; overflow-wrap: anywhere; color: var(--muted); }
+.older-note { margin: 8px 0 0; }
 </style>
 </head>
 <body>
@@ -221,6 +251,11 @@ footer a:hover { color: var(--fg); }
       <a href="#install">Installation</a>
       <a href="#faq">FAQ</a>
     </nav>
+    <label class="top-search" for="tq">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <input id="tq" type="search" placeholder="Search tools" aria-label="Search tools" autocomplete="off">
+      <kbd aria-hidden="true">/</kbd>
+    </label>
   </div>
 </header>
 
@@ -321,11 +356,12 @@ footer a:hover { color: var(--fg); }
         <div class="seg" role="group" aria-label="Filter by category" id="filters"></div>
         <label class="search" for="q">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-          <input id="q" type="search" placeholder="Search tools or a Revit year" aria-label="Search tools" autocomplete="off">
+          <input id="q" type="search" placeholder="Search tools, features or a Revit year" aria-label="Search tools" autocomplete="off">
         </label>
       </div>
+      <p class="result" id="result" role="status" aria-live="polite" hidden></p>
       <div class="tools" id="list"></div>
-      <div class="empty" id="empty" hidden>No tool matches that search. Try a product name or a year such as 2025.</div>
+      <div class="empty" id="empty" hidden>No tool matches that search. Try a product name, a feature such as <em>dimensions</em> or <em>lisp</em>, or a year such as 2025. <button type="button" class="linkbtn" data-clear>Clear search</button></div>
     </div>
   </section>
 
@@ -351,12 +387,12 @@ footer a:hover { color: var(--fg); }
       <div class="section-head"><div><h2 id="faq-h">Questions</h2></div></div>
       <div class="faq">
         <div>
-          <details><summary>Where are the files installed?</summary><p>Revit add-ins go to <code>%APPDATA%\Autodesk\Revit\Addins\&lt;year&gt;</code>. The ETABS Toolkit and File Renamer Pro go to <code>%LOCALAPPDATA%\Programs</code>. Struct Helper PC is portable and runs from wherever you unzip it.</p></details>
+          <details><summary>Where are the files installed?</summary><p>Revit add-ins go to <code>%APPDATA%\Autodesk\Revit\Addins\&lt;year&gt;</code>. The ETABS Toolkit, File Renamer Pro, SD Labeller and Lisp Injector go to <code>%LOCALAPPDATA%\Programs</code>. Struct Helper PC is portable and runs from wherever you unzip it.</p></details>
           <details><summary>How do I update a tool?</summary><p>Download the newer setup file and run it over the old version. Your activation key and settings are kept.</p></details>
           <details><summary>How do I remove a tool?</summary><p>Open Windows Settings, then Apps, then Installed apps. Find the SADA tool and choose Uninstall. Close Revit first.</p></details>
         </div>
         <div>
-          <details><summary>Which tools need an activation key?</summary><p>Struct, Steel and Arch are activated separately. The Parapet Tool uses the Struct key. The ETABS Toolkit, File Renamer Pro and the Struct Helper apps need no key.</p></details>
+          <details><summary>Which tools need an activation key?</summary><p>Struct, Steel and Arch are activated separately. The Parapet Tool uses the Struct key. The ETABS Toolkit, File Renamer Pro, SD Labeller, Lisp Injector and the Struct Helper apps need no key.</p></details>
           <details><summary>Why does Windows SmartScreen warn me?</summary><p>SmartScreen warns about setup files that are not yet widely downloaded. Choose More info, then Run anyway. You can confirm the file is genuine by checking its SHA-256, shown under Install details on each tool.</p></details>
           <details><summary>How do I check a download?</summary><p>In PowerShell run <code>Get-FileHash .\SetupFile.exe</code>. The hash it prints must match the SHA-256 listed for that tool.</p></details>
         </div>
@@ -377,6 +413,7 @@ footer a:hover { color: var(--fg); }
 
 <script>
 var REL = "https://github.com/Abdalla0120/sada-installers/releases/latest/download/";
+var TAG_REL = "https://github.com/Abdalla0120/sada-installers/releases/download/";
 var ICONS = {
   struct: '<path d="M4 4h4v4H4zM16 4h4v4h-4zM4 16h4v4H4zM16 16h4v4h-4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 6h8M8 18h8M6 8v8M18 8v8" stroke="currentColor" stroke-width="1.8"/>',
   steel: '<path d="M5 4h14M5 20h14M12 4v16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
@@ -385,18 +422,22 @@ var ICONS = {
   etabs: '<path d="M4 20V5h16v15M4 12.5h16M4 5l16 7.5M4 12.5l16 7.5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
   calc: '<rect x="5" y="3" width="14" height="18" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 7h8M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
   phone: '<rect x="7" y="2.5" width="10" height="19" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M11 18h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
-  rename: '<path d="M6 3h8l4 4v6M6 3v18h6M14 3v4h4" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 21l1-3 4.5-4.5 2 2L17 20z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>'
+  rename: '<path d="M6 3h8l4 4v6M6 3v18h6M14 3v4h4" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 21l1-3 4.5-4.5 2 2L17 20z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
+  download: '<path d="M12 3v11m0 0l-4.5-4.5M12 14l4.5-4.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+  play: '<rect x="3" y="5" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M10 8.5v5l4.5-2.5z" fill="currentColor"/><path d="M8 20h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'
 };
+ICONS.sdlabel = '<path d="M9 3v18M3 9h18" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2.5 2" stroke-linecap="round"/><rect x="6.5" y="6.5" width="5" height="5" stroke="currentColor" stroke-width="1.8"/><rect x="12" y="14" width="9" height="6" rx="1" stroke="currentColor" stroke-width="1.8"/>';
+ICONS.lisp = '<path d="M8 4l7.5 16M11.5 11.5L6 20" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.5 3l1.1 2.2 2.4.4-1.7 1.7.4 2.4-2.2-1.1-2.2 1.1.4-2.4-1.7-1.7 2.4-.4z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>';
 var GROUPS = [
   { id: "revit", label: "Revit add-ins" },
   { id: "analysis", label: "Analysis" },
   { id: "apps", label: "Desktop & mobile" }
 ];
 var ITEMS = [
-  { name: "SADA Struct Toolbox", group: "revit", icon: "struct", kind: "Revit add-in for concrete", file: "SADA_Struct_Toolbox_Setup.exe", size: "84.6 MB", version: "2026.11.07",
-    desc: "Automatic dimensions for columns, beams, grids and foundations, plus drawing spell check, Link Builder, batch export and model checks.",
+  { name: "SADA Struct Toolbox", group: "revit", icon: "struct", kind: "Revit add-in for concrete", file: "SADA_Struct_Toolbox_Setup.exe", size: "85.0 MB", version: "2026.11.29",
+    desc: "Automatic dimensions for columns, beams, grids and foundations, plus column, wall and beam selectors with a plan alignment check, drawing spell check, Link Builder, batch export and model checks.",
     compat: ["Revit 2023 to 2027"], where: "%APPDATA%\\Autodesk\\Revit\\Addins\\<year>",
-    sha: "421ab71b898982be8f1d0994f9fd52d409a3a6c2684482ce3119997ce63bf871", badge: "Updated" },
+    sha: "4f711bd1c977e85d9a1b9e85119fd8177afc8ed5f7d0d187d0c052ce7cb6c7a0", tag: "struct-v2026.11.29", badge: "Updated" },
   { name: "SADA Steel Toolbox", group: "revit", icon: "steel", kind: "Revit add-in for steel", file: "SADA_Steel_Toolbox_Setup.exe", size: "2.5 MB", version: "1.0.0",
     desc: "Centreline dimensions, piece marks, steel takeoff, member checks to AISC 360 and EC3, SAP2000 export and drawing spell check.",
     compat: ["Revit 2023 to 2027"], where: "%APPDATA%\\Autodesk\\Revit\\Addins\\<year>\\SADASteelToolbox",
@@ -413,6 +454,14 @@ var ITEMS = [
     desc: "Works with a running ETABS model or a .s2k file. Builds slabs from beam bays and fixes beams that look connected but are not.",
     compat: ["ETABS 18 to 22+", "SAP2000 .s2k"], where: "%LOCALAPPDATA%\\Programs\\SADA ETABS Toolkit",
     sha: "ab60d0137caf99d7db03452a9b41aae7d823c763daf88d4e05e8e2ba6379b89c" },
+  { name: "SADA SD Labeller", group: "apps", icon: "sdlabel", kind: "Windows app for AutoCAD key plans", file: "SADA_SD_Labeller_Setup.exe", size: "2.1 MB", version: "0.2.1",
+    desc: "Writes the SD sheet number under every column on a tower key plan. Reads the column tables straight from the SD sheet PDFs (one PDF per sheet or a combined set), matches each row to the grids and columns of the key plan, and makes one AutoLISP command that places all the texts. Anything doubtful goes on a separate red layer to check.",
+    compat: ["Windows 10 / 11", "AutoCAD 2023+"], where: "%LOCALAPPDATA%\\Programs\\SADA SD Labeller",
+    sha: "74ad1ccdb7643c1629db9697a8aa4f278e543c9b30a9f68b9f292f12d192cfc4", badge: "New" },
+  { name: "SADA Lisp Injector", group: "apps", icon: "lisp", kind: "Windows app for AutoCAD LISP", file: "SADA_Lisp_Injector_Setup.exe", size: "2.0 MB", version: "1.0.0",
+    desc: "Point it at your LISP folders to search every routine by name, command or what it does. Each file gets a plain-language description read from its code, and risky files such as LISP viruses are flagged. Star your favourites and they load into every drawing you open.",
+    compat: ["Windows 10 / 11", "AutoCAD 2013+"], where: "%LOCALAPPDATA%\\Programs\\SADA Lisp Injector",
+    sha: "89a121f7726da2378fb032c3d9377144519f2e04da34ba958b1bf36653f2d08b", badge: "New" },
   { name: "SADA Struct Helper PC", group: "apps", icon: "calc", kind: "Windows app, portable", file: "SADA_Struct_Helper_PC_Portable.zip", size: "87.9 MB", version: "2.0.0", btn: "Download zip",
     desc: "Engineering calculator with equations, matrices, complex numbers and statistics, plus 26 structural tools for concrete, steel, foundations, loads and estimating. Unzip and run.",
     compat: ["Windows 10 / 11"], where: "Unzip anywhere and run \"SADAStruct Helper PC.exe\"",
@@ -424,18 +473,93 @@ var ITEMS = [
   { name: "File Renamer Pro", group: "apps", icon: "rename", kind: "Windows app", file: "SADA_File_Renamer_Pro_Setup.exe", size: "2.1 MB", version: "2.0.0",
     desc: "Bulk-rename drawings by changing only the parts of the name you pick, such as SD-ST-ZA-P1. Live preview, duplicate checks, presets, undo, and a right-click entry on folders.",
     compat: ["Windows 10 / 11"], where: "%LOCALAPPDATA%\\Programs\\File Renamer Pro",
-    sha: "a2ebdb6a5d27592b1fb8447852c6b7361317ee0a6f6882d215f3e8604ab91fa8", badge: "New" }
+    sha: "a2ebdb6a5d27592b1fb8447852c6b7361317ee0a6f6882d215f3e8604ab91fa8", badge: "New" },
+  // Password-protected: file, size, version, sha and the dl/*.sada files come from LOCKED below.
+  { name: "SADA Download", group: "apps", icon: "download", kind: "Windows app", locked: "SADA Download",
+    desc: "Fast downloads over many connections with crash-safe resume, videos, torrents, schedules and a browser extension for Chrome, Edge, Brave and Firefox. No accounts, no tracking. Password needed to download.",
+    compat: ["Windows 10 / 11", "Chrome / Edge / Firefox"], where: "%LOCALAPPDATA%\\Programs\\SADA Download",
+    badge: "New" },
+  { name: "SADA Download for Android", group: "apps", icon: "download", kind: "Android app", locked: "SADA Download for Android",
+    desc:"Fast downloads over many connections with resume, groups, speed limits and a schedule, torrents, cloud links (Drive, Dropbox, MediaFire) and whole profiles, and a Chrome-style browser with ad, tracker, pop-up and video-ad blocking, saved passwords, tab groups and secure DNS that downloads videos from YouTube, Facebook, Instagram, TikTok, Telegram channels and more. Manga and webtoon chapters with a library and Arabic speech bubbles, an EPUB and PDF reader, podcasts, its own player with Watch together and Cast to TV, themes and Arabic. Password needed to download.",
+    compat: ["Android 8+"], where: "Open the APK on your phone and allow \"Install unknown apps\"",
+    badge: "Updated" },
+  { name: "SadaStreamerX", group: "apps", icon: "play", kind: "Android app", locked: "SadaStreamerX",
+    desc: "Movies, series and anime with posters, seasons and episodes from free catalogs (no account or key needed), played from the sites you add yourself: just a site's address and it finds the title, the episode and the video. Server and quality switching, continue watching, My List, subtitles and casting. Nothing built in. Password needed to download.",
+    compat: ["Android 7+"], where: "Open the APK on your phone and allow \"Install unknown apps\"",
+    badge: "New" }
 ];
+// Password-protected downloads, newest version first; the newest 3 stay on the site.
+// Written by release-tools\Publish-LockedDownload.ps1: keep it plain JSON between the markers.
+var LOCKED = /*LOCKED-JSON-START*/{
+  "SADA Download": [
+    { "version": "0.5.2-r5", "file": "SADA_Download_Setup.exe", "size": "19.1 MB", "sha": "b19bb9babf70970797e84bd04497fa5fadaaed518e22c9ff88427e4ddf1e0681",
+      "enc": ["dl/SADA_Download_Setup.exe.sada"],
+      "source": "dl/SADA_Download_source_0.5.2-r5.zip.sada", "sourceName": "SADA_Download_source_0.5.2-r5.zip" },
+    { "version": "0.5.2", "file": "SADA_Download_Setup_0.5.2.exe", "size": "18.5 MB", "sha": "0c86340615aafdb6b8dfc31f417d83c5a51d5241a1b9e1b354da2491f59e1b52",
+      "enc": ["dl/SADA_Download_Setup_0.5.2.exe.sada"],
+      "source": "dl/SADA_Download_source_0.5.2.zip.sada", "sourceName": "SADA_Download_source_0.5.2.zip" }
+  ],
+  "SADA Download for Android": [
+    { "version": "0.5.0", "file": "SADA_Download_Android.apk", "size": "93.9 MB", "sha": "30f76f4cba901aba3672b64c214d81fd4798a61228edb738575dd5aaeffc3925",
+      "enc": ["dl/SADA_Download_Android_0.5.0.apk.sada.1", "dl/SADA_Download_Android_0.5.0.apk.sada.2", "dl/SADA_Download_Android_0.5.0.apk.sada.3", "dl/SADA_Download_Android_0.5.0.apk.sada.4", "dl/SADA_Download_Android_0.5.0.apk.sada.5", "dl/SADA_Download_Android_0.5.0.apk.sada.6", "dl/SADA_Download_Android_0.5.0.apk.sada.7", "dl/SADA_Download_Android_0.5.0.apk.sada.8", "dl/SADA_Download_Android_0.5.0.apk.sada.9", "dl/SADA_Download_Android_0.5.0.apk.sada.10", "dl/SADA_Download_Android_0.5.0.apk.sada.11", "dl/SADA_Download_Android_0.5.0.apk.sada.12"],
+      "source": "dl/SADA_Download_Android_source_0.5.0.zip.sada", "sourceName": "SADA_Download_Android_source_0.5.0.zip" },
+    { "version": "0.2.0", "file": "SADA_Download_Android_0.2.0.apk", "size": "70.6 MB", "sha": "1c15eb0ab5700f7f5e50c2b0a652aa8958534585b444a53429ca9e250f774e7d",
+      "enc": ["dl/SADA_Download_Android_0.2.0.apk.sada.1", "dl/SADA_Download_Android_0.2.0.apk.sada.2", "dl/SADA_Download_Android_0.2.0.apk.sada.3", "dl/SADA_Download_Android_0.2.0.apk.sada.4", "dl/SADA_Download_Android_0.2.0.apk.sada.5", "dl/SADA_Download_Android_0.2.0.apk.sada.6", "dl/SADA_Download_Android_0.2.0.apk.sada.7", "dl/SADA_Download_Android_0.2.0.apk.sada.8", "dl/SADA_Download_Android_0.2.0.apk.sada.9"],
+      "source": "dl/SADA_Download_Android_source_0.2.0.zip.sada", "sourceName": "SADA_Download_Android_source_0.2.0.zip" },
+    { "version": "0.1.2", "file": "SADA_Download_Android_0.1.2.apk", "size": "66.1 MB", "sha": "9b073a25d94b841a6c3bfb34464b732e18e46c112a091565eebcb64b48722be3",
+      "enc": ["dl/SADA_Download_Android_0.1.2.apk.sada.1", "dl/SADA_Download_Android_0.1.2.apk.sada.2", "dl/SADA_Download_Android_0.1.2.apk.sada.3", "dl/SADA_Download_Android_0.1.2.apk.sada.4", "dl/SADA_Download_Android_0.1.2.apk.sada.5", "dl/SADA_Download_Android_0.1.2.apk.sada.6", "dl/SADA_Download_Android_0.1.2.apk.sada.7", "dl/SADA_Download_Android_0.1.2.apk.sada.8", "dl/SADA_Download_Android_0.1.2.apk.sada.9"],
+      "source": "dl/SADA_Download_Android_source_0.1.2.zip.sada", "sourceName": "SADA_Download_Android_source_0.1.2.zip" }
+  ],
+  "SadaStreamerX": [
+    { "version": "0.4.1", "file": "SadaStreamerX.apk", "size": "4.0 MB", "sha": "579205cf3de7587265b0aa307581d1c44c0a71008dd1eb6c7864c9f6aab99acd",
+      "enc": ["dl/SadaStreamerX_0.4.1.apk.sada"],
+      "source": "", "sourceName": "" }
+  ]
+}/*LOCKED-JSON-END*/;
+// A locked card shows its newest version; the others are listed under "Older versions".
+ITEMS.forEach(function (a) {
+  if (typeof a.locked !== "string") return;
+  var v = LOCKED[a.locked], cur = v[0];
+  a.file = cur.file; a.size = cur.size; a.version = cur.version; a.sha = cur.sha;
+  a.locked = { enc: cur.enc, source: cur.source, sourceName: cur.sourceName, older: v.slice(1) };
+});
+// Extra search words per tool (features, file types and other words people type), not shown on the cards.
+var TAGS = {
+  "SADA Struct Toolbox": "concrete dimension dimensions columns beams grids foundations footings walls selector alignment spell check link builder batch export model checks rebar ribbon",
+  "SADA Steel Toolbox": "steel dimensions piece marks takeoff quantities aisc ec3 eurocode member check sap2000 export spell",
+  "SADA Arch Toolbox": "architecture rooms finishes doors windows marks elevations sheets walls cad lines excel enlarged plans model health",
+  "SADA Parapet Tool": "parapet posts beams roof linked model",
+  "SADA ETABS Toolkit": "etabs sap2000 s2k slabs beams bays connectivity analysis model",
+  "SADA SD Labeller": "autocad key plan column sheet sd rft pdf lisp autolisp labels text tower",
+  "SADA Lisp Injector": "autocad lisp autolisp lsp fas vlx routines commands favourite favourites favorite favorites autoload auto load startup appload acaddoc every drawing search description virus civil 3d",
+  "SADA Struct Helper PC": "calculator scientific equations matrices complex statistics concrete steel foundations loads estimating portable zip",
+  "SADA Struct Helper Android": "phone mobile apk calculator pdf reports ai gemini android",
+  "File Renamer Pro": "rename renamer files drawings bulk batch sheet numbers parts undo preview",
+  "SADA Download": "download manager downloader torrent video youtube resume browser extension chrome edge firefox",
+  "SADA Download for Android": "download manager downloader video youtube mp3 subtitles playlists ad blocker browser phone apk torrent manga webtoon podcast epub pdf telegram drive mediafire",
+  "SadaStreamerX": "streamer player movies series anime tv shows episodes watch phone apk sab7a"
+};
 var GROUP_LABEL = {}; GROUPS.forEach(function (g) { GROUP_LABEL[g.id] = g.label; });
+// lower-case, punctuation to spaces: "File-Renamer" and "file renamer" match the same way
+function norm(s) { return String(s).toLowerCase().replace(/[^a-z0-9؀-ۿ]+/g, " ").trim(); }
+function terms(q) { return norm(q).split(" ").filter(Boolean); }
+function escRx(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+function mark(text, words) {
+  var h = esc(text);
+  if (!words.length) return h;
+  var rx = new RegExp("(" + words.map(function (w) { return escRx(esc(w)); }).sort(function (a, b) { return b.length - a.length; }).join("|") + ")", "gi");
+  // only outside HTML entities/tags (esc() output has no tags, entities are short)
+  return h.split(/(&[a-z]+;)/).map(function (part) { return /^&[a-z]+;$/.test(part) ? part : part.replace(rx, "<mark>$1</mark>"); }).join("");
+}
 function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 var DL_ICON = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.5v7.5m0 0L5 7m3 3l3-3M3 13h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 function card(a, i) {
   var badge = a.badge ? '<span class="badge' + (a.badge === "Updated" ? " updated" : "") + '">' + esc(a.badge) + '</span>' : "";
-  var search = [a.name, a.kind, a.desc, a.file, GROUP_LABEL[a.group]].concat(a.compat).join(" ").toLowerCase();
+  var search = norm([a.name, a.kind, a.desc, a.file, GROUP_LABEL[a.group], TAGS[a.name] || "", a.badge || ""].concat(a.compat).join(" "));
   if (/revit 2023 to 2027/.test(search)) search += " 2023 2024 2025 2026 2027";
   if (/revit 2023 to 2025/.test(search)) search += " 2023 2024 2025";
-  return '<article class="tool" data-group="' + a.group + '" data-search="' + esc(search) + '">' +
+  return '<article class="tool" data-i="' + i + '" data-group="' + a.group + '" data-search=" ' + esc(search) + ' ">' +
     '<div class="tool-head"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">' + ICONS[a.icon] + '</svg></span>' +
       '<div class="tool-id"><h3>' + esc(a.name) + '</h3><div class="kind">' + esc(a.kind) + ' &middot; v' + esc(a.version) + '</div></div>' + badge + '</div>' +
     '<p class="desc">' + esc(a.desc) + '</p>' +
@@ -445,35 +569,174 @@ function card(a, i) {
       '<div><dt>Installs to</dt><dd>' + esc(a.where) + '</dd></div>' +
       '<div><dt>SHA-256</dt><dd class="hash"><code>' + a.sha + '</code><button class="copy" type="button" data-sha="' + a.sha + '" aria-label="Copy the SHA-256 of ' + esc(a.name) + '">Copy</button></dd></div>' +
     '</dl>' +
-    '<div class="tool-foot"><a class="btn btn-primary" href="' + REL + a.file + '">' + DL_ICON + esc(a.btn || "Download") + ' <span class="size">' + a.size + '</span></a>' +
-      '<button class="btn btn-quiet" type="button" data-meta="meta-' + i + '" aria-expanded="false" aria-controls="meta-' + i + '">Install details</button></div>' +
+    (a.locked ? lockedFoot(a, i) :
+    '<div class="tool-foot"><a class="btn btn-primary" href="' + (a.tag ? TAG_REL + a.tag + "/" : REL) + a.file + '">' + DL_ICON + esc(a.btn || "Download") + ' <span class="size">' + a.size + '</span></a>' +
+      '<button class="btn btn-quiet" type="button" data-meta="meta-' + i + '" aria-expanded="false" aria-controls="meta-' + i + '">Install details</button></div>') +
   '</article>';
 }
 
+// ---- Password-protected downloads -------------------------------------------------------------
+// The file on the server is "SADA1" | salt(16) | iv(16) | AES-256-CBC ciphertext | HMAC-SHA256(32);
+// PBKDF2-SHA256(password, salt, 310000) gives the AES key and the HMAC key (encrypt_download.ps1).
+function lockedFoot(a, i) {
+  return '<form class="tool-foot lock" data-lock="' + i + '" autocomplete="off">' +
+    '<input type="password" name="pw" placeholder="Download password" aria-label="Download password for ' + esc(a.name) + '" required>' +
+    '<button class="btn btn-primary" type="submit">' + DL_ICON + 'Download <span class="size">' + a.size + '</span></button>' +
+    '<button class="btn btn-quiet" type="button" data-meta="meta-' + i + '" aria-expanded="false" aria-controls="meta-' + i + '">Install details</button>' +
+    '<div class="lock-msg" role="status" aria-live="polite"></div>' +
+    (a.locked.source ? '<button class="lock-src" type="button" data-src="' + i + '">Source code (GPL-3.0), same password</button>' : '') +
+    olderList(a) +
+  '</form>';
+}
+function olderList(a) {
+  var o = a.locked.older || [];
+  if (!o.length) return "";
+  return '<details class="older"><summary>Older versions (' + o.length + ')</summary><ul>' +
+    o.map(function (v, k) {
+      return '<li><span class="older-v">v' + esc(v.version) + ' <span class="size">' + esc(v.size) + '</span></span>' +
+        '<button class="lock-src" type="button" data-old="' + k + '" aria-label="Download ' + esc(a.name) + ' version ' + esc(v.version) + '">Download</button>' +
+        (v.source ? '<button class="lock-src" type="button" data-oldsrc="' + k + '" aria-label="Source code of ' + esc(a.name) + ' version ' + esc(v.version) + '">Source</button>' : '') +
+        '<code class="older-sha" title="SHA-256">' + esc(v.sha) + '</code></li>';
+    }).join("") +
+    '</ul><p class="older-note">Same password. The newest 3 versions are kept here.</p></details>';
+}
+var ITER = 310000;
+async function openLocked(url, pw, onStep) {
+  // A big file is stored in parts (each small enough to push); they are joined before the check.
+  var parts = [].concat(url), bufs = [], total = 0;
+  for (var k = 0; k < parts.length; k++) {
+    onStep(parts.length > 1 ? "Downloading... part " + (k + 1) + " of " + parts.length : "Downloading...");
+    var r = await fetch(parts[k], { cache: "no-store" });
+    if (!r.ok) throw new Error("The file could not be fetched (" + r.status + ").");
+    var b = new Uint8Array(await r.arrayBuffer()); bufs.push(b); total += b.length;
+  }
+  var data = bufs.length === 1 ? bufs[0] : new Uint8Array(total);
+  if (bufs.length > 1) { var at = 0; bufs.forEach(function (b) { data.set(b, at); at += b.length; }); bufs = null; }
+  if (String.fromCharCode.apply(null, data.subarray(0, 5)) !== "SADA1" || data.length < 5 + 32 + 32) throw new Error("The file is damaged.");
+  var salt = data.subarray(5, 21), iv = data.subarray(21, 37), body = data.subarray(5, data.length - 32), tag = data.subarray(data.length - 32);
+  onStep("Checking the password...");
+  var base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveBits"]);
+  var bits = new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", salt: salt, iterations: ITER, hash: "SHA-256" }, base, 512));
+  var mac = await crypto.subtle.importKey("raw", bits.subarray(32, 64), { name: "HMAC", hash: "SHA-256" }, false, ["verify"]);
+  if (!(await crypto.subtle.verify("HMAC", mac, tag, body))) { var e = new Error("Wrong password."); e.bad = true; throw e; }
+  onStep("Unlocking...");
+  var aes = await crypto.subtle.importKey("raw", bits.subarray(0, 32), "AES-CBC", false, ["decrypt"]);
+  return new Blob([await crypto.subtle.decrypt({ name: "AES-CBC", iv: iv }, aes, data.subarray(37, data.length - 32))]);
+}
+function saveBlob(blob, name) {
+  var u = URL.createObjectURL(blob), l = document.createElement("a");
+  l.href = u; l.download = name; document.body.appendChild(l); l.click(); l.remove();
+  setTimeout(function () { URL.revokeObjectURL(u); }, 60000);
+}
+async function unlock(form, which) {
+  var a = ITEMS[+form.getAttribute("data-lock")], msg = form.querySelector(".lock-msg"), pw = form.elements.pw.value;
+  var url = which === "source" ? a.locked.source : a.locked.enc, name = which === "source" ? a.locked.sourceName : a.file;
+  var m = /^(old|oldsrc):(\d+)$/.exec(which);
+  if (m) { var v = a.locked.older[+m[2]]; url = m[1] === "oldsrc" ? v.source : v.enc; name = m[1] === "oldsrc" ? v.sourceName : v.file; }
+  if (!pw) { form.elements.pw.focus(); return; }
+  var buttons = form.querySelectorAll("button"); buttons.forEach(function (b) { b.disabled = true; });
+  msg.classList.remove("bad");
+  try {
+    var blob = await openLocked(url, pw, function (t) { msg.textContent = t; });
+    saveBlob(blob, name);
+    msg.textContent = "Unlocked: " + name + " is downloading.";
+  } catch (err) {
+    msg.textContent = err.message || String(err); if (err.bad) { msg.classList.add("bad"); form.elements.pw.select(); }
+  } finally { buttons.forEach(function (b) { b.disabled = false; }); }
+}
+document.addEventListener("submit", function (e) { var f = e.target.closest("[data-lock]"); if (!f) return; e.preventDefault(); unlock(f, "file"); });
+document.addEventListener("click", function (e) { var b = e.target.closest("[data-src]"); if (!b) return; unlock(b.closest("[data-lock]"), "source"); });
+document.addEventListener("click", function (e) {
+  var b = e.target.closest("[data-old], [data-oldsrc]"); if (!b) return;
+  unlock(b.closest("[data-lock]"), b.hasAttribute("data-old") ? "old:" + b.getAttribute("data-old") : "oldsrc:" + b.getAttribute("data-oldsrc"));
+});
+
 var active = "all";
+var qBox = document.getElementById("q"), tqBox = document.getElementById("tq");
+// a tool matches when every typed word appears somewhere in its text (any order, start of a word or inside it)
+function matches(c, words) { var s = c.getAttribute("data-search"); return words.every(function (w) { return s.indexOf(w) !== -1; }); }
 function renderFilters() {
+  var words = terms(qBox.value), cards = [].slice.call(document.querySelectorAll("#list .tool"));
   var opts = [{ id: "all", label: "All" }].concat(GROUPS);
   document.getElementById("filters").innerHTML = opts.map(function (o) {
-    var n = o.id === "all" ? ITEMS.length : ITEMS.filter(function (a) { return a.group === o.id; }).length;
+    var n = cards.filter(function (c) { return (o.id === "all" || c.getAttribute("data-group") === o.id) && matches(c, words); }).length;
     return '<button type="button" data-f="' + o.id + '" aria-pressed="' + (o.id === active) + '">' + esc(o.label) + ' <span class="n">' + n + '</span></button>';
   }).join("");
 }
 function applyFilter() {
-  var q = document.getElementById("q").value.trim().toLowerCase(), shown = 0;
+  var raw = qBox.value.trim(), words = terms(raw), shown = 0, hiddenByGroup = 0;
   document.querySelectorAll("#list .tool").forEach(function (c) {
-    var ok = (active === "all" || c.getAttribute("data-group") === active) && (!q || c.getAttribute("data-search").indexOf(q) !== -1);
+    var a = ITEMS[+c.getAttribute("data-i")], hit = matches(c, words);
+    var ok = hit && (active === "all" || c.getAttribute("data-group") === active);
+    if (hit && !ok) hiddenByGroup++;
     c.hidden = !ok; if (ok) shown++;
+    c.querySelector("h3").innerHTML = mark(a.name, words);
+    c.querySelector(".desc").innerHTML = mark(a.desc, words);
   });
-  document.getElementById("empty").hidden = shown !== 0;
+  var res = document.getElementById("result");
+  res.hidden = !words.length;
+  if (words.length) {
+    res.innerHTML = (shown ? "<strong>" + shown + "</strong> tool" + (shown === 1 ? "" : "s") + " match" + (shown === 1 ? "es" : "") : (hiddenByGroup ? "Nothing in this category matches" : "No tools match")) +
+      " &ldquo;" + esc(raw) + "&rdquo;" +
+      (hiddenByGroup ? " &middot; <strong>" + hiddenByGroup + "</strong> " + (shown ? "more " : "") + "in other categories <button type=\"button\" class=\"linkbtn\" data-all>show all</button>" : "") +
+      " &middot; <button type=\"button\" class=\"linkbtn\" data-clear>clear</button>";
+  }
+  document.getElementById("empty").hidden = shown !== 0 || hiddenByGroup !== 0;
+  renderFilters();
+}
+function setQuery(v, from) {
+  if (from !== qBox) qBox.value = v;
+  if (tqBox && from !== tqBox) tqBox.value = v;
+  applyFilter();
+}
+// Jump so the results sit just under the sticky top bar. Instant scrollTo (not smooth scrollIntoView):
+// inside the App Store's embedded Apps Script frame smooth scrolling did not move the page.
+function jumpToTools() {
+  var tools = document.getElementById("tools"), bar = document.querySelector(".topbar");
+  var off = tools.getBoundingClientRect().top - (bar ? bar.offsetHeight : 60) + 8;
+  if (Math.abs(off) < 40) return;
+  var before = window.scrollY;
+  window.scrollTo(0, before + off);
+  if (window.scrollY === before) { var se = document.scrollingElement || document.documentElement; se.scrollTop = before + off; }
 }
 document.getElementById("list").innerHTML = ITEMS.map(card).join("");
-renderFilters(); applyFilter();
+try { var startQ = new URLSearchParams(location.search).get("q"); if (startQ) { qBox.value = startQ; if (tqBox) tqBox.value = startQ; } } catch (err) {}
+// the browser may refill either box after a reload: keep both showing the same query
+if (!qBox.value && tqBox && tqBox.value) qBox.value = tqBox.value;
+if (tqBox) tqBox.value = qBox.value;
+applyFilter();
+if (startQ) jumpToTools();
 
 document.getElementById("filters").addEventListener("click", function (e) {
   var b = e.target.closest("[data-f]"); if (!b) return;
-  active = b.getAttribute("data-f"); renderFilters(); applyFilter();
+  active = b.getAttribute("data-f"); applyFilter();
 });
-document.getElementById("q").addEventListener("input", applyFilter);
+qBox.addEventListener("input", function () { setQuery(qBox.value, qBox); });
+var lastTop = "";
+if (tqBox) tqBox.addEventListener("input", function () {
+  var was = lastTop; lastTop = tqBox.value;
+  setQuery(tqBox.value, tqBox);
+  if (tqBox.value && !was) jumpToTools();   // first letter typed: show the results
+});
+if (tqBox) tqBox.addEventListener("keydown", function (e) { if (e.key === "Enter") jumpToTools(); });
+[qBox, tqBox].forEach(function (b) {
+  if (b) b.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { setQuery("", null); b.blur(); }
+    if (e.key === "Enter") { var first = document.querySelector("#list .tool:not([hidden]) .btn-primary, #list .tool:not([hidden]) input"); if (first) first.focus(); }
+  });
+});
+document.addEventListener("click", function (e) {
+  if (e.target.closest("[data-clear]")) { setQuery("", null); qBox.focus(); }
+  if (e.target.closest("[data-all]")) { active = "all"; applyFilter(); }
+});
+// "/" jumps to search from anywhere on the page
+document.addEventListener("keydown", function (e) {
+  if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
+  var t = e.target; if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+  e.preventDefault();
+  if (tqBox && tqBox.offsetParent !== null) tqBox.focus();
+  else { document.getElementById("tools").scrollIntoView(); qBox.focus(); }
+});
 document.getElementById("list").addEventListener("click", function (e) {
   var t = e.target.closest("[data-meta]");
   if (t) {
