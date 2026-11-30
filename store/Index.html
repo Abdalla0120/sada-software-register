@@ -387,12 +387,12 @@ footer a:hover { color: var(--fg); }
       <div class="section-head"><div><h2 id="faq-h">Questions</h2></div></div>
       <div class="faq">
         <div>
-          <details><summary>Where are the files installed?</summary><p>Revit add-ins go to <code>%APPDATA%\Autodesk\Revit\Addins\&lt;year&gt;</code>. The ETABS Toolkit, File Renamer Pro, SD Labeller and Lisp Injector go to <code>%LOCALAPPDATA%\Programs</code>. Lisp Bar is an AutoCAD add-in in <code>%APPDATA%\Autodesk\ApplicationPlugins</code>. Struct Helper PC is portable and runs from wherever you unzip it.</p></details>
+          <details><summary>Where are the files installed?</summary><p>Revit add-ins go to <code>%APPDATA%\Autodesk\Revit\Addins\&lt;year&gt;</code>. The ETABS Toolkit, File Renamer Pro, SD Labeller and Lisp Injector go to <code>%LOCALAPPDATA%\Programs</code>. CSI AI Chat goes to <code>%LOCALAPPDATA%\SADA\CsiMcp</code>. Lisp Bar is an AutoCAD add-in in <code>%APPDATA%\Autodesk\ApplicationPlugins</code>. Struct Helper PC is portable and runs from wherever you unzip it.</p></details>
           <details><summary>How do I update a tool?</summary><p>Download the newer setup file and run it over the old version. Your activation key and settings are kept.</p></details>
           <details><summary>How do I remove a tool?</summary><p>Open Windows Settings, then Apps, then Installed apps. Find the SADA tool and choose Uninstall. Close Revit first.</p></details>
         </div>
         <div>
-          <details><summary>Which tools need an activation key?</summary><p>Struct, Steel and Arch are activated separately. The Parapet Tool uses the Struct key. The ETABS Toolkit, File Renamer Pro, SD Labeller, Lisp Injector, Lisp Bar and the Struct Helper apps need no key.</p></details>
+          <details><summary>Which tools need an activation key?</summary><p>Struct, Steel and Arch are activated separately. The Parapet Tool uses the Struct key. The ETABS Toolkit, CSI AI Chat, File Renamer Pro, SD Labeller, Lisp Injector, Lisp Bar and the Struct Helper apps need no key.</p></details>
           <details><summary>Why does Windows SmartScreen warn me?</summary><p>SmartScreen warns about setup files that are not yet widely downloaded. Choose More info, then Run anyway. You can confirm the file is genuine by checking its SHA-256, shown under Install details on each tool.</p></details>
           <details><summary>How do I check a download?</summary><p>In PowerShell run <code>Get-FileHash .\SetupFile.exe</code>. The hash it prints must match the SHA-256 listed for that tool.</p></details>
         </div>
@@ -434,10 +434,10 @@ var GROUPS = [
   { id: "apps", label: "Desktop & mobile" }
 ];
 var ITEMS = [
-  { name: "SADA Struct Toolbox", group: "revit", icon: "struct", kind: "Revit add-in for concrete", file: "SADA_Struct_Toolbox_Setup.exe", size: "85.1 MB", version: "2026.11.29.3",
-    desc: "Automatic dimensions for columns, beams, grids and foundations, plus column, wall and beam selectors with a plan alignment check, drawing spell check, Link Builder, batch export and model checks. New: AI Chat inside Revit (Claude, OpenAI Codex or Google Gemini work on the open model with 70+ Revit tools and ready-made workflows: checks, quantities, clashes, views, sheets, exports, rebuilding from links; changes only when you allow them) and The IDier, which finds any element of the model and its loaded links by ID, mark, type, level or any parameter value, then selects and zooms to it.",
+  { name: "SADA Struct Toolbox", group: "revit", icon: "struct", kind: "Revit add-in for concrete", file: "SADA_Struct_Toolbox_Setup.exe", size: "85.2 MB", version: "2026.11.30",
+    desc: "Automatic dimensions for columns, beams, grids and foundations, plus column, wall and beam selectors with a plan alignment check, drawing spell check, Link Builder, batch export and model checks. New: AI Chat inside Revit (Claude, OpenAI Codex or Google Gemini work on the open model with 70+ Revit tools and ready-made workflows: checks, quantities, clashes, views, sheets, exports, rebuilding from links; changes only when you allow them), Mimic (beta: detail one column, beam or wall and the AI repeats it on the similar ones you choose, after a preview) and The IDier, which finds any element of the model and its loaded links by ID, mark, type, level or any parameter value, then selects and zooms to it.",
     compat: ["Revit 2023 to 2027"], where: "%APPDATA%\\Autodesk\\Revit\\Addins\\<year>",
-    sha: "25d783d5917b72fbd8f55c2194aaae16bad324fb54adf2d69c89bed1293c85fe", tag: "struct-v2026.11.29.3", badge: "Updated" },
+    sha: "f679808f1dcd0ab3182814755bd1d98d00b18de3fc80de959a091dd6ff718ac2", tag: "struct-v2026.11.30", badge: "Updated" },
   { name: "SADA Steel Toolbox", group: "revit", icon: "steel", kind: "Revit add-in for steel", file: "SADA_Steel_Toolbox_Setup.exe", size: "2.5 MB", version: "1.0.0",
     desc: "Centreline dimensions, piece marks, steel takeoff, member checks to AISC 360 and EC3, SAP2000 export and drawing spell check.",
     compat: ["Revit 2023 to 2027"], where: "%APPDATA%\\Autodesk\\Revit\\Addins\\<year>\\SADASteelToolbox",
@@ -450,10 +450,14 @@ var ITEMS = [
     desc: "Places parapet posts and beams along the parapet walls of a linked architectural model. Uses your Struct activation key.",
     compat: ["Revit 2023 to 2025"], where: "%APPDATA%\\Autodesk\\Revit\\Addins\\<year>\\SADAParapetTool",
     sha: "90208db74f43f3fd105e02c3d8beaf620ab013e65c4864d1aafa5bd3f95dcfc5" },
-  { name: "SADA ETABS Toolkit", group: "analysis", icon: "etabs", kind: "Windows app for ETABS", file: "SADA_ETABS_Toolkit_Setup.exe", size: "2.1 MB", version: "1.0.0",
-    desc: "Works with a running ETABS model or a .s2k file. Builds slabs from beam bays and fixes beams that look connected but are not.",
+  { name: "SADA ETABS Toolkit", group: "analysis", icon: "etabs", kind: "Windows app for ETABS", file: "SADA_ETABS_Toolkit_Setup.exe", size: "2.1 MB", version: "1.1.0",
+    desc: "Works with a running ETABS model or a .s2k file. Builds slabs from beam bays and fixes beams that look connected but are not. New in 1.1: an AI Chat button that opens SADA CSI AI Chat (separate download) for the model you have open.",
     compat: ["ETABS 18 to 22+", "SAP2000 .s2k"], where: "%LOCALAPPDATA%\\Programs\\SADA ETABS Toolkit",
-    sha: "ab60d0137caf99d7db03452a9b41aae7d823c763daf88d4e05e8e2ba6379b89c" },
+    sha: "86f68703c561d31ad1d0e609b7c34246a98eff37c948343673435415ffd7f891", tag: "etabs-v1.1.0" },
+  { name: "SADA CSI AI Chat", group: "analysis", icon: "etabs", kind: "AI add-in for ETABS, SAP2000 and SAFE (beta)", file: "SADA_CSI_MCP_Setup.exe", size: "2.2 MB", version: "1.1.1",
+    desc: "Claude, OpenAI Codex or Google Gemini beside your ETABS, SAP2000 or SAFE model: read results, explain warnings and failed members, compare what-if scenarios on a copy, and repeat one detail on similar columns or slabs (Mimic). It is read only until you choose Allow model changes, and edits that delete or bulk-change take a checkpoint first. Beta: tested on simulated models, not yet on every CSI build, so start with a copy of your model.",
+    compat: ["ETABS 20.3+", "SAP2000 20+", "SAFE 20+"], where: "%LOCALAPPDATA%\\SADA\\CsiMcp\\bin",
+    sha: "4233421772f2d415843bfc3a2f3d3df2ef96e603eeb7db8478601d3bb2748421", tag: "csimcp-v1.1.1", badge: "New" },
   { name: "SADA SD Labeller", group: "apps", icon: "sdlabel", kind: "Windows app for AutoCAD key plans", file: "SADA_SD_Labeller_Setup.exe", size: "2.1 MB", version: "0.2.1",
     desc: "Writes the SD sheet number under every column on a tower key plan. Reads the column tables straight from the SD sheet PDFs (one PDF per sheet or a combined set), matches each row to the grids and columns of the key plan, and makes one AutoLISP command that places all the texts. Anything doubtful goes on a separate red layer to check.",
     compat: ["Windows 10 / 11", "AutoCAD 2023+"], where: "%LOCALAPPDATA%\\Programs\\SADA SD Labeller",
@@ -462,10 +466,10 @@ var ITEMS = [
     desc: "Point it at your LISP folders to search every routine by name, command or what it does. Each file gets a plain-language description read from its code, and risky files such as LISP viruses are flagged. Star your favourites and they load into every drawing you open.",
     compat: ["Windows 10 / 11", "AutoCAD 2013+"], where: "%LOCALAPPDATA%\\Programs\\SADA Lisp Injector",
     sha: "89a121f7726da2378fb032c3d9377144519f2e04da34ba958b1bf36653f2d08b", badge: "New" },
-  { name: "SADA Lisp Bar", group: "apps", icon: "lisp", kind: "AutoCAD add-in for LISP", file: "SADA_Lisp_Bar_Setup.exe", size: "2.1 MB", version: "1.1.1",
-    desc: "Your LISP routines as real AutoCAD tools: a SADA LISP ribbon tab, a dockable tools palette and the LISP Studio window. Every tool gets a name, an icon, a description and how-to steps. Add LISP files and buttons while AutoCAD is running, no restart and no CUI editing. New in 1.1: AI Bridge lets Claude, Codex or Gemini read your drawing and, only if you allow it, draw, edit texts and title blocks, export PDFs and run your LISP tools (local only, every change one undo step). 1.1.1 is a security update: please replace 1.1.0.",
+  { name: "SADA Lisp Bar", group: "apps", icon: "lisp", kind: "AutoCAD add-in for LISP", file: "SADA_Lisp_Bar_Setup.exe", size: "2.2 MB", version: "1.2.0",
+    desc: "Your LISP routines as real AutoCAD tools: a SADA LISP ribbon tab, a dockable tools palette and the LISP Studio window. Every tool gets a name, an icon, a description and how-to steps. Add LISP files and buttons while AutoCAD is running, no restart and no CUI editing. New in 1.1: AI Bridge lets Claude, Codex or Gemini read your drawing and, only if you allow it, draw, edit texts and title blocks, export PDFs and run your LISP tools (local only, every change one undo step). 1.1.1 is a security update: please replace 1.1.0. New in 1.2: Mimic (beta). Detail one column, opening or block and the AI repeats it on the similar ones, rotated or another size too, after a preview; one U takes it all back.",
     compat: ["Windows 10 / 11", "AutoCAD 2021 – 2024"], where: "%APPDATA%\\Autodesk\\ApplicationPlugins\\SadaLispBar.bundle",
-    sha: "043936d1170ffad55a5728e0d9e7464f15f4096f04d6455b5ad80e0ad40f3a8a", tag: "lispbar-v1.1.1", badge: "New" },
+    sha: "33486db41adc485dbfcee5b345b79cf43f2bbfc74beabdd9009b2f2e053e68b7", tag: "lispbar-v1.2.0", badge: "New" },
   { name: "SADA Struct Helper PC", group: "apps", icon: "calc", kind: "Windows app, portable", file: "SADA_Struct_Helper_PC_Portable.zip", size: "87.9 MB", version: "2.0.0", btn: "Download zip",
     desc: "Engineering calculator with equations, matrices, complex numbers and statistics, plus 26 structural tools for concrete, steel, foundations, loads and estimating. Unzip and run.",
     compat: ["Windows 10 / 11"], where: "Unzip anywhere and run \"SADAStruct Helper PC.exe\"",
@@ -536,7 +540,8 @@ var TAGS = {
   "SADA Steel Toolbox": "steel dimensions piece marks takeoff quantities aisc ec3 eurocode member check sap2000 export spell",
   "SADA Arch Toolbox": "architecture rooms finishes doors windows marks elevations sheets walls cad lines excel enlarged plans model health",
   "SADA Parapet Tool": "parapet posts beams roof linked model",
-  "SADA ETABS Toolkit": "etabs sap2000 s2k slabs beams bays connectivity analysis model",
+  "SADA ETABS Toolkit": "etabs sap2000 s2k slabs beams bays connectivity analysis model ai chat",
+  "SADA CSI AI Chat": "etabs sap2000 safe csi ai chat claude codex gemini mcp warnings results drift punching scenario what if mimic checkpoint",
   "SADA SD Labeller": "autocad key plan column sheet sd rft pdf lisp autolisp labels text tower",
   "SADA Lisp Injector": "autocad lisp autolisp lsp fas vlx routines commands favourite favourites favorite favorites autoload auto load startup appload acaddoc every drawing search description virus civil 3d",
   "SADA Lisp Bar": "autocad lisp autolisp lsp fas vlx add-in addin plugin ribbon tab buttons palette toolbar studio commands routines description macro ai claude codex gemini mcp bridge chatgpt assistant title block pdf",
