@@ -231,6 +231,8 @@ footer a:hover { color: var(--fg); }
 .older { width: 100%; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 8px; }
 .older summary { cursor: pointer; }
 .older summary:hover { color: var(--fg); }
+    .older-open { margin-top: 12px; }
+    .older-open a.lock-src { text-decoration: none; }
 .older ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
 .older li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; min-width: 0; }
 .older-v { color: var(--fg); min-width: 7em; }
@@ -434,10 +436,10 @@ var GROUPS = [
   { id: "apps", label: "Desktop & mobile" }
 ];
 var ITEMS = [
-  { name: "SADA Struct Toolbox", group: "revit", icon: "struct", kind: "Revit add-in for concrete", file: "SADA_Struct_Toolbox_Setup.exe", size: "85.2 MB", version: "2026.11.30",
-    desc: "Automatic dimensions for columns, beams, grids and foundations, plus column, wall and beam selectors with a plan alignment check, drawing spell check, Link Builder, batch export and model checks. New: AI Chat inside Revit (Claude, OpenAI Codex or Google Gemini work on the open model with 70+ Revit tools and ready-made workflows: checks, quantities, clashes, views, sheets, exports, rebuilding from links; changes only when you allow them), Mimic (beta: detail one column, beam or wall and the AI repeats it on the similar ones you choose, after a preview) and The IDier, which finds any element of the model and its loaded links by ID, mark, type, level or any parameter value, then selects and zooms to it.",
+  { name: "SADA Struct Toolbox", group: "revit", icon: "struct", kind: "Revit add-in for concrete", file: "SADA_Struct_Toolbox_Setup.exe", size: "85.4 MB", version: "2026.12.01",
+    desc: "Automatic dimensions for columns, beams, grids and foundations, plus column, wall and beam selectors with a plan alignment check, drawing spell check, Link Builder, batch export and model checks. New: AI Chat inside Revit (Claude, OpenAI Codex or Google Gemini work on the open model with 99 Revit tools and ready-made workflows: dimensions, schedules, tables, sheets, moving tags and dimensions, stretch, trim and copy-paste, pictures from inside the model, checks, quantities, clashes, exports, rebuilding from links; changes only when you allow them, with an optional Unlimited switch that lasts until Revit closes), Mimic (beta: detail one column, beam or wall and the AI repeats it on the similar ones you choose, after a preview) and The IDier, which finds any element of the model and its loaded links by ID, mark, type, level or any parameter value, then selects and zooms to it.",
     compat: ["Revit 2023 to 2027"], where: "%APPDATA%\\Autodesk\\Revit\\Addins\\<year>",
-    sha: "f679808f1dcd0ab3182814755bd1d98d00b18de3fc80de959a091dd6ff718ac2", tag: "struct-v2026.11.30", badge: "Updated" },
+    sha: "a4b7ca635862f3753fef8ac93dcca3c6c05076d5803cdc8127c6e76ba385abd1", tag: "struct-v2026.12.01", badge: "Updated" },
   { name: "SADA Steel Toolbox", group: "revit", icon: "steel", kind: "Revit add-in for steel", file: "SADA_Steel_Toolbox_Setup.exe", size: "2.5 MB", version: "1.0.0",
     desc: "Centreline dimensions, piece marks, steel takeoff, member checks to AISC 360 and EC3, SAP2000 export and drawing spell check.",
     compat: ["Revit 2023 to 2027"], where: "%APPDATA%\\Autodesk\\Revit\\Addins\\<year>\\SADASteelToolbox",
@@ -466,10 +468,10 @@ var ITEMS = [
     desc: "Point it at your LISP folders to search every routine by name, command or what it does. Each file gets a plain-language description read from its code, and risky files such as LISP viruses are flagged. Star your favourites and they load into every drawing you open.",
     compat: ["Windows 10 / 11", "AutoCAD 2013+"], where: "%LOCALAPPDATA%\\Programs\\SADA Lisp Injector",
     sha: "89a121f7726da2378fb032c3d9377144519f2e04da34ba958b1bf36653f2d08b", badge: "New" },
-  { name: "SADA Lisp Bar", group: "apps", icon: "lisp", kind: "AutoCAD add-in for LISP", file: "SADA_Lisp_Bar_Setup.exe", size: "2.2 MB", version: "1.3.2",
-    desc: "Your LISP routines as real AutoCAD tools: a SADA LISP ribbon tab, a dockable tools palette and the LISP Studio window. Every tool gets a name, an icon, a description and how-to steps. Add LISP files and buttons while AutoCAD is running, no restart and no CUI editing. New in 1.3: AI Chat inside AutoCAD. Claude, Codex or Gemini (your own account) reads your drawing and, only if you allow it, draws and edits: also inside blocks, hatch islands, layouts and viewports, other drawings, title blocks, PDFs and your LISP tools, including AutoRebar bars and marks. It opens read only; the clipboard is a separate switch, off every time; U undoes; what the AI reads goes to the AI service you chose. Mimic (beta): detail one column, opening or block and the AI repeats it on the similar ones after a preview. Please update: 1.3.2 states fully what you allow, adds the clipboard switch, and has the PDF fix for metric sheets and the security fixes since 1.1.",
+  { name: "SADA Lisp Bar", group: "apps", icon: "lisp", kind: "AutoCAD add-in for LISP", file: "SADA_Lisp_Bar_Setup.exe", size: "2.2 MB", version: "1.4.0",
+    desc: "Your LISP routines as real AutoCAD tools: a SADA LISP ribbon tab, a dockable tools palette and the LISP Studio window. Every tool gets a name, an icon, a description and how-to steps. Add LISP files and buttons while AutoCAD is running, no restart and no CUI editing. New in 1.3: AI Chat inside AutoCAD. Claude, Codex or Gemini (your own account) reads your drawing and, only if you allow it, draws and edits: also inside blocks, hatch islands, layouts and viewports, other drawings, title blocks, PDFs and your LISP tools, including AutoRebar bars and marks. It opens read only; the clipboard is a separate switch, off every time; U undoes; what the AI reads goes to the AI service you chose. Mimic (beta): detail one column, opening or block and the AI repeats it on the similar ones after a preview. New in 1.4: AI Settings. You decide how free the AI is: Careful (asks before every change), Standard (the default), Free (switches you pick) or Unlimited (any command and LISP code, only until AutoCAD closes, for drawings you trust). Please update: it also has the security fixes since 1.1.",
     compat: ["Windows 10 / 11", "AutoCAD 2021 – 2024"], where: "%APPDATA%\\Autodesk\\ApplicationPlugins\\SadaLispBar.bundle",
-    sha: "504bd6a4087e1d4bce4877d408bbf68094553dc98f40b55dc7bfe7e57817e274", tag: "lispbar-v1.3.2", badge: "New" },
+    sha: "8c11fd54d295ce7a6ea9ba8f432fcad6529ba8a718f20c36afc2d5a06a123d45", tag: "lispbar-v1.4.0", badge: "New" },
   { name: "SADA Struct Helper PC", group: "apps", icon: "calc", kind: "Windows app, portable", file: "SADA_Struct_Helper_PC_Portable.zip", size: "87.9 MB", version: "2.0.0", btn: "Download zip",
     desc: "Engineering calculator with equations, matrices, complex numbers and statistics, plus 26 structural tools for concrete, steel, foundations, loads and estimating. Unzip and run.",
     compat: ["Windows 10 / 11"], where: "Unzip anywhere and run \"SADAStruct Helper PC.exe\"",
@@ -719,6 +721,42 @@ if (!qBox.value && tqBox && tqBox.value) qBox.value = tqBox.value;
 if (tqBox) tqBox.value = qBox.value;
 applyFilter();
 if (startQ) jumpToTools();
+
+// ---- Older versions of the normal downloads ----------------------------------------------------
+// Read live from the public GitHub releases, so every release appears by itself and an archived one disappears.
+// If GitHub can not be reached the cards simply stay as they are.
+var REL_API = "https://api.github.com/repos/Abdalla0120/sada-installers/releases?per_page=100";
+function verOf(tag) { var m = /-v(.+)$/.exec(tag); return m ? { text: "v" + m[1], key: m[1] } : { text: "Release of " + tag.replace(/^v/, ""), key: "" }; }
+// 1.10 is newer than 1.9; the old shared release (no product in its tag) is always the oldest
+function cmpVer(a, b) {
+  if (!a || !b) return (a ? 1 : 0) - (b ? 1 : 0);
+  var x = a.split(/[.-]/), y = b.split(/[.-]/);
+  for (var i = 0; i < Math.max(x.length, y.length); i++) { var d = (parseInt(x[i], 10) || 0) - (parseInt(y[i], 10) || 0); if (d) return d; }
+  return 0;
+}
+function addOlder(rels) {
+  ITEMS.forEach(function (a, i) {
+    if (a.locked) return;
+    var old = [];
+    rels.forEach(function (r) {
+      if (r.draft || r.prerelease) return;
+      var v = verOf(r.tag_name), as = (r.assets || []).filter(function (x) { return x.name === a.file; })[0];
+      if (!as || r.tag_name === a.tag || (!a.tag && !v.key)) return;                    // the card's own version
+      if (v.key && cmpVer(v.key, a.version) >= 0) return;                               // newer than the card: not an older version
+      old.push({ v: v, url: TAG_REL + encodeURIComponent(r.tag_name) + "/" + encodeURIComponent(a.file), size: (as.size / 1048576).toFixed(1) + " MB",
+        date: String(r.published_at || "").slice(0, 10), sha: /^sha256:[0-9a-f]{64}$/.test(as.digest || "") ? as.digest.slice(7) : "" });
+    });
+    var el = document.querySelector('#list .tool[data-i="' + i + '"]');
+    if (!old.length || !el || el.querySelector(".older")) return;
+    old.sort(function (p, q) { return cmpVer(q.v.key, p.v.key); });
+    el.insertAdjacentHTML("beforeend", '<details class="older older-open"><summary>Older versions (' + old.length + ')</summary><ul>' + old.map(function (o) {
+      return '<li><span class="older-v">' + esc(o.v.text) + ' <span class="size">' + esc(o.size) + (o.v.key && o.date ? " &middot; " + esc(o.date) : "") + '</span></span>' +
+        '<a class="lock-src" href="' + esc(o.url) + '" aria-label="Download ' + esc(a.name) + " " + esc(o.v.text) + '">Download</a>' +
+        (o.sha ? '<code class="older-sha" title="SHA-256">' + esc(o.sha) + '</code>' : '') + '</li>';
+    }).join("") + '</ul><p class="older-note">Older versions miss later fixes, including security fixes.</p></details>');
+  });
+}
+try { fetch(REL_API).then(function (r) { return r.ok ? r.json() : []; }).then(addOlder).catch(function () {}); } catch (err) {}
 
 document.getElementById("filters").addEventListener("click", function (e) {
   var b = e.target.closest("[data-f]"); if (!b) return;
