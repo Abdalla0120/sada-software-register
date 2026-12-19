@@ -12,186 +12,203 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* Layout: software-vendor page. Top bar, hero with a product preview (a plan view the Struct
-   toolbox has dimensioned), then the tool catalogue, the install sequence and an FAQ. */
+   toolbox has dimensioned), then the tool list in tabs, the install sequence and an FAQ.
+   Colour: ink on white with greys. The one tint (--accent) is for links, focus and dimensions. */
 :root {
-  --bg: #f5f7fa;
+  --bg: #ffffff;
+  --bg-alt: #f6f7f8;
   --surface: #ffffff;
-  --fg: #0e1a2b;
-  --muted: #5a6779;
-  --line: #e1e6ed;
-  --line-strong: #c9d1dc;
-  --accent: #1c57d0;
-  --accent-hover: #1647ad;
-  --accent-fg: #ffffff;
-  --accent-soft: #e9f0fd;
-  --ok: #17804c;
-  --ok-soft: #e6f4ec;
-  --plan-grid: #9aa7b8;
+  --fg: #16191d;
+  --muted: #5c636b;
+  --line: #e3e5e8;
+  --line-strong: #c5c9ce;
+  --accent: #2f4a66;
+  --btn: #1d2227;
+  --btn-hover: #363d45;
+  --btn-fg: #ffffff;
+  --error: #a3302b;
+  --plan-grid: #a2a8af;
   --font-sans: "Geist", "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, Consolas, monospace;
-  --radius: 10px;
+  --radius: 6px;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0a111c; --surface: #101a28; --fg: #e5eaf1; --muted: #93a0b2; --line: #1d2a3b; --line-strong: #2b3b50;
-    --accent: #6f9dff; --accent-hover: #8fb3ff; --accent-fg: #07101f; --accent-soft: #15233d;
-    --ok: #5ccb8f; --ok-soft: #12291f; --plan-grid: #4c5c72; color-scheme: dark;
+    --bg: #131518; --bg-alt: #181b1f; --surface: #1b1e22; --fg: #e7e9ec; --muted: #9ba2aa; --line: #2a2e33; --line-strong: #444a52;
+    --accent: #a9bfd6; --btn: #e7e9ec; --btn-hover: #ffffff; --btn-fg: #16191d; --error: #e58a84; --plan-grid: #59606a; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0a111c; --surface: #101a28; --fg: #e5eaf1; --muted: #93a0b2; --line: #1d2a3b; --line-strong: #2b3b50;
-  --accent: #6f9dff; --accent-hover: #8fb3ff; --accent-fg: #07101f; --accent-soft: #15233d;
-  --ok: #5ccb8f; --ok-soft: #12291f; --plan-grid: #4c5c72; color-scheme: dark;
+  --bg: #131518; --bg-alt: #181b1f; --surface: #1b1e22; --fg: #e7e9ec; --muted: #9ba2aa; --line: #2a2e33; --line-strong: #444a52;
+  --accent: #a9bfd6; --btn: #e7e9ec; --btn-hover: #ffffff; --btn-fg: #16191d; --error: #e58a84; --plan-grid: #59606a; color-scheme: dark;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 15px; line-height: 1.6; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
-.container { max-width: 1140px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
-h1, h2, h3 { margin: 0; text-wrap: balance; letter-spacing: -0.02em; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+[hidden] { display: none !important; }
+.container { max-width: 1120px; margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3, h4 { margin: 0; text-wrap: balance; letter-spacing: -0.015em; }
+code { font-family: var(--font-mono); font-size: 0.88em; }
 
 /* top bar */
-.topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: saturate(160%) blur(10px); -webkit-backdrop-filter: saturate(160%) blur(10px); border-bottom: 1px solid var(--line); }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--surface); }
-.topbar .container { display: flex; align-items: center; gap: 24px; height: 60px; }
-.logo { display: inline-flex; align-items: center; gap: 10px; color: var(--fg); font-weight: 600; font-size: 15.5px; letter-spacing: -0.01em; }
+.topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+.topbar .container { display: flex; align-items: center; gap: 28px; height: 60px; }
+.logo { display: inline-flex; align-items: center; gap: 10px; color: var(--fg); font-weight: 600; font-size: 15.5px; letter-spacing: -0.01em; white-space: nowrap; }
 .logo:hover { text-decoration: none; }
-.logo-mark { width: 30px; height: 30px; border-radius: 7px; background: var(--fg); color: var(--surface); display: grid; place-items: center; }
-.logo small { font-weight: 400; color: var(--muted); }
-.nav { display: flex; gap: 22px; margin-left: auto; font-size: 14px; }
+.logo-mark { width: 28px; height: 28px; border-radius: 4px; background: var(--btn); color: var(--btn-fg); display: grid; place-items: center; }
+.logo small { font-size: 14px; font-weight: 400; color: var(--muted); margin-left: 4px; }
+.nav { display: flex; gap: 24px; margin-left: auto; font-size: 14px; white-space: nowrap; }
 .nav a { color: var(--muted); }
 .nav a:hover { color: var(--fg); text-decoration: none; }
 
 /* buttons */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 8px; font: 500 14px/1 var(--font-sans); border: 1px solid transparent; cursor: pointer; white-space: nowrap; transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 38px; padding: 0 16px; border-radius: var(--radius); font: 500 14px/1 var(--font-sans); border: 1px solid transparent; cursor: pointer; white-space: nowrap; transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease; }
 .btn:hover { text-decoration: none; }
-.btn-primary { background: var(--accent); color: var(--accent-fg); }
-.btn-primary:hover { background: var(--accent-hover); }
-.btn-secondary { background: var(--surface); color: var(--fg); border-color: var(--line-strong); }
-.btn-secondary:hover { border-color: var(--muted); }
-.btn-quiet { background: transparent; color: var(--muted); padding: 0 10px; }
-.btn-quiet:hover { color: var(--fg); background: var(--bg); }
-.btn .size { font-family: var(--font-mono); font-size: 12px; font-weight: 400; opacity: 0.8; }
+.btn:disabled { opacity: 0.55; cursor: default; }
 .btn svg { flex: none; }
+.btn-primary { background: var(--btn); color: var(--btn-fg); }
+.btn-primary:hover { background: var(--btn-hover); }
+.btn-secondary { background: var(--surface); color: var(--fg); border-color: var(--line-strong); }
+.btn-secondary:hover:not(:disabled) { background: var(--btn); border-color: var(--btn); color: var(--btn-fg); }
+.linkbtn { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.linkbtn:hover { text-decoration-color: currentColor; }
+.linkbtn:disabled { opacity: 0.55; cursor: default; }
 
 /* hero */
-.hero { padding-block: 64px 56px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 56px; align-items: center; }
-.eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; }
-.hero h1 { margin-top: 18px; font-size: clamp(34px, 4.6vw, 52px); line-height: 1.06; font-weight: 650; }
-.hero .lede { margin: 18px 0 0; font-size: 17px; color: var(--muted); max-width: 52ch; }
+.hero { padding-block: 64px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 64px; align-items: center; }
+.hero h1 { font-size: clamp(31px, 3.9vw, 44px); line-height: 1.12; font-weight: 600; letter-spacing: -0.025em; }
+.hero .lede { margin: 18px 0 0; font-size: 16.5px; color: var(--muted); max-width: 52ch; }
 .hero-actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; }
-.hero-actions .btn { height: 44px; padding: 0 20px; font-size: 15px; }
-.facts { margin: 32px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px 26px; font-size: 14px; color: var(--muted); }
-.facts li { display: inline-flex; align-items: center; gap: 8px; }
-.facts svg { color: var(--ok); flex: none; }
+.hero-actions .btn { height: 42px; padding: 0 20px; }
+.facts { margin: 32px 0 0; padding: 18px 0 0; border-top: 1px solid var(--line); list-style: none; display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 14px; color: var(--muted); }
 
 /* product preview */
-.preview { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 1px 2px rgba(14, 26, 43, 0.04), 0 24px 48px -28px rgba(14, 26, 43, 0.35); overflow: hidden; min-width: 0; }
-.pv-bar { display: flex; justify-content: space-between; gap: 12px; padding: 9px 14px; font-size: 12px; color: var(--muted); border-bottom: 1px solid var(--line); background: var(--bg); }
+.preview { background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius); overflow: hidden; min-width: 0; }
+.pv-bar { display: flex; justify-content: space-between; gap: 12px; padding: 9px 14px; font-size: 12px; color: var(--muted); border-bottom: 1px solid var(--line); background: var(--bg-alt); }
 .pv-bar b { color: var(--fg); font-weight: 500; }
 .pv-tabs { display: flex; gap: 2px; padding: 6px 10px 0; font-size: 12px; color: var(--muted); border-bottom: 1px solid var(--line); overflow: hidden; white-space: nowrap; }
 .pv-tabs span { padding: 5px 10px 7px; }
-.pv-tabs .on { color: var(--accent); font-weight: 500; box-shadow: inset 0 -2px 0 var(--accent); }
+.pv-tabs .on { color: var(--fg); font-weight: 500; box-shadow: inset 0 -2px 0 var(--fg); }
 .pv-ribbon { display: flex; border-bottom: 1px solid var(--line); overflow: hidden; }
 .pv-panel { padding: 10px 12px 6px; border-right: 1px solid var(--line); display: grid; gap: 6px; flex: none; }
 .pv-panel:last-child { border-right: 0; }
 .pv-btns { display: flex; gap: 4px; }
-.pv-btn { width: 62px; display: grid; justify-items: center; gap: 4px; font-size: 10.5px; line-height: 1.2; text-align: center; color: var(--fg); padding: 4px 2px; border-radius: 6px; }
-.pv-btn.on { background: var(--accent-soft); }
-.pv-btn i { width: 26px; height: 26px; border-radius: 6px; display: grid; place-items: center; color: var(--accent); background: var(--accent-soft); }
-.pv-btn.on i { background: var(--accent); color: var(--accent-fg); }
-.pv-name { font-size: 10px; color: var(--muted); text-align: center; letter-spacing: 0.04em; text-transform: uppercase; }
+.pv-btn { width: 62px; display: grid; justify-items: center; gap: 4px; font-size: 10.5px; line-height: 1.2; text-align: center; color: var(--fg); padding: 4px 2px; border-radius: 4px; }
+.pv-btn.on { background: var(--bg-alt); box-shadow: inset 0 0 0 1px var(--line); }
+.pv-btn i { width: 26px; height: 26px; display: grid; place-items: center; color: var(--muted); }
+.pv-btn.on i { color: var(--fg); }
+.pv-name { font-size: 10.5px; color: var(--muted); text-align: center; }
 .pv-plan { display: block; width: 100%; height: auto; }
 .pv-plan .g { stroke: var(--plan-grid); stroke-width: 1; stroke-dasharray: 10 4 2 4; }
 .pv-plan .bubble { fill: var(--surface); stroke: var(--plan-grid); }
 .pv-plan .bt { fill: var(--muted); font: 500 11px var(--font-sans); text-anchor: middle; dominant-baseline: central; }
-.pv-plan .beam { stroke: var(--fg); stroke-opacity: 0.28; stroke-width: 3; }
+.pv-plan .beam { stroke: var(--fg); stroke-opacity: 0.22; stroke-width: 3; }
 .pv-plan .col { fill: var(--fg); }
 .pv-plan .dim { stroke: var(--accent); stroke-width: 1; }
 .pv-plan .tick { stroke: var(--accent); stroke-width: 1.4; }
 .pv-plan .dt { fill: var(--accent); font: 500 10.5px var(--font-mono); text-anchor: middle; }
-.pv-status { display: flex; align-items: center; gap: 8px; padding: 9px 14px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
-.pv-status .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); flex: none; }
+.pv-status { padding: 9px 14px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
 
 /* sections */
-section { scroll-margin-top: 80px; }
+section { scroll-margin-top: 60px; }
 .band { padding-block: 64px; border-top: 1px solid var(--line); }
-.band-alt { background: var(--surface); }
-.section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 24px; margin-bottom: 28px; }
-.section-head h2 { font-size: 30px; font-weight: 650; line-height: 1.15; }
-.section-head p { margin: 8px 0 0; color: var(--muted); max-width: 60ch; }
+.band-alt { background: var(--bg-alt); }
+.section-head { margin-bottom: 28px; }
+.section-head h2 { font-size: 27px; font-weight: 600; line-height: 1.2; }
+.section-head p { margin: 6px 0 0; color: var(--muted); max-width: 62ch; }
 
-/* catalogue controls */
-.controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 20px; }
-.seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
-.seg button { font: 500 13.5px var(--font-sans); color: var(--muted); background: transparent; border: 0; padding: 7px 12px; border-radius: 7px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
-.seg button:hover { color: var(--fg); }
-.seg button[aria-pressed="true"] { background: var(--fg); color: var(--surface); }
-.seg .n { font-family: var(--font-mono); font-size: 11.5px; opacity: 0.7; }
-.search { position: relative; margin-left: auto; flex: 0 1 280px; min-width: 200px; }
-.search input { width: 100%; height: 42px; font: 14px var(--font-sans); padding: 0 12px 0 36px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 10px; }
+/* tabs and search */
+.controls { display: flex; align-items: flex-end; gap: 12px 24px; border-bottom: 1px solid var(--line-strong); }
+.tabs { display: flex; gap: 26px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs button { flex: none; font: 500 14.5px var(--font-sans); color: var(--muted); background: transparent; border: 0; border-bottom: 2px solid transparent; padding: 10px 0 11px; cursor: pointer; display: inline-flex; gap: 7px; align-items: center; white-space: nowrap; }
+.tabs button:hover { color: var(--fg); }
+.tabs button[aria-pressed="true"] { color: var(--fg); border-bottom-color: var(--fg); }
+.tabs button:focus-visible { outline-offset: -2px; }
+.tabs .n { font-size: 13px; font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
+.search { position: relative; margin: 0 0 8px auto; flex: 0 1 250px; min-width: 170px; }
+.search input { width: 100%; height: 38px; font: 14px var(--font-sans); padding: 0 34px 0 34px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--fg); border-radius: var(--radius); }
 .search input::placeholder { color: var(--muted); }
-.search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
-[hidden] { display: none !important; } /* .tool is display:flex, which otherwise beats the hidden attribute */
-.top-search { position: relative; flex: 0 0 230px; }
-.top-search input { width: 100%; height: 36px; font: 13.5px var(--font-sans); padding: 0 34px 0 32px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 9px; }
-.top-search input::placeholder { color: var(--muted); }
-.top-search svg { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
-.top-search kbd { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font: 11px var(--font-mono); color: var(--muted); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; pointer-events: none; }
-.top-search input:focus + kbd, .top-search input:not(:placeholder-shown) + kbd { display: none; }
-.search input[type="search"]::-webkit-search-cancel-button, .top-search input::-webkit-search-cancel-button { cursor: pointer; }
-.result { margin: -6px 0 16px; font-size: 13.5px; color: var(--muted); }
+.search svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+.search kbd { position: absolute; right: 9px; top: 50%; transform: translateY(-50%); font: 11px var(--font-mono); color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; pointer-events: none; }
+.search input:focus + kbd, .search input:not(:placeholder-shown) + kbd { display: none; }
+.result { margin: 20px 0 0; font-size: 14px; color: var(--muted); }
 .result strong { color: var(--fg); font-weight: 600; }
-.linkbtn { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
-.tool mark { background: color-mix(in srgb, var(--accent) 16%, transparent); color: inherit; border-radius: 3px; padding: 0 1px; }
+.tool mark { background: color-mix(in srgb, var(--accent) 20%, transparent); color: inherit; border-radius: 2px; }
 
-/* tool cards */
-.tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.tool { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; display: flex; flex-direction: column; gap: 14px; min-width: 0; transition: border-color 140ms ease, box-shadow 140ms ease; }
-.tool:hover { border-color: var(--line-strong); box-shadow: 0 12px 28px -22px rgba(14, 26, 43, 0.45); }
-.tool-head { display: flex; gap: 14px; align-items: flex-start; }
-.ico { width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; flex: none; background: var(--accent-soft); color: var(--accent); }
-.tool-id { flex: 1; min-width: 0; }
-.tool h3 { font-size: 18px; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
-.kind { font-size: 13px; color: var(--muted); }
-.badge { flex: none; font-size: 12px; font-weight: 500; padding: 2px 9px; border-radius: 999px; color: var(--ok); background: var(--ok-soft); }
-.badge.updated { color: var(--accent); background: var(--accent-soft); }
-.desc { margin: 0; color: var(--muted); font-size: 14.5px; }
-.compat { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip { font-size: 12.5px; padding: 3px 9px; border-radius: 6px; border: 1px solid var(--line); color: var(--fg); white-space: nowrap; }
-.tool-foot { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-top: 4px; }
-.tool-foot .btn-primary { flex: 1 1 auto; }
-.meta { margin: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; font-size: 13px; }
-.meta div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; padding: 8px 12px; border-top: 1px solid var(--line); }
-.meta div:first-child { border-top: 0; }
+/* tool list */
+.group { padding-top: 40px; }
+.group > h3 { font-size: 17px; font-weight: 600; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.tool { display: grid; grid-template-columns: 24px minmax(0, 1fr) 176px; gap: 0 20px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.ico { color: var(--muted); padding-top: 2px; }
+.ico svg { display: block; }
+.tool h4 { font-size: 16px; font-weight: 600; line-height: 1.4; letter-spacing: -0.01em; }
+.badge { font-size: 12px; font-weight: 500; letter-spacing: 0; color: var(--muted); border: 1px solid var(--line-strong); border-radius: 4px; padding: 1px 6px; margin-left: 8px; vertical-align: 1.5px; white-space: nowrap; }
+.desc { margin: 4px 0 0; color: var(--muted); font-size: 14.5px; max-width: 68ch; }
+.compat { margin: 8px 0 0; font-size: 13.5px; color: var(--muted); }
+.compat span + span::before { content: "\00b7"; margin: 0 8px; }
+.tool-side { display: grid; gap: 8px; justify-items: stretch; align-content: start; font-size: 13px; color: var(--muted); text-align: center; }
+.tool-side .ver { font-variant-numeric: tabular-nums; }
+.toggle { font: 500 13.5px var(--font-sans); color: var(--muted); background: none; border: 0; padding: 4px 0 0; cursor: pointer; text-align: left; margin-top: 4px; display: inline-flex; gap: 7px; align-items: center; }
+.toggle:hover { color: var(--fg); }
+.toggle::before { content: ""; width: 5px; height: 5px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); transition: transform 120ms ease; }
+.toggle[aria-expanded="true"]::before { transform: rotate(45deg) translate(-1px, -1px); }
+.more { grid-column: 2 / -1; margin-top: 14px; padding-top: 16px; border-top: 1px solid var(--line); display: grid; gap: 16px; min-width: 0; }
+.full { margin: 0; font-size: 14.5px; max-width: 80ch; }
+.meta { margin: 0; font-size: 13.5px; display: grid; gap: 8px; }
+.meta div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; }
 .meta dt { color: var(--muted); }
-.meta dd { margin: 0; font-family: var(--font-mono); font-size: 12px; overflow-wrap: anywhere; min-width: 0; }
-.hash { display: flex; gap: 8px; align-items: flex-start; justify-content: space-between; }
-.hash code { min-width: 0; overflow-wrap: anywhere; }
-.copy { flex: none; font: 500 12px var(--font-sans); padding: 2px 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--fg); border-radius: 6px; cursor: pointer; }
-.copy:hover { border-color: var(--muted); }
-.empty { padding: 40px; text-align: center; color: var(--muted); border: 1px dashed var(--line-strong); border-radius: var(--radius); }
+.meta dd { margin: 0; font-family: var(--font-mono); font-size: 12.5px; overflow-wrap: anywhere; min-width: 0; }
+.hash code { font-size: inherit; margin-right: 10px; }
+.copy { font-family: var(--font-sans); font-size: 12.5px; }
+.empty { margin-top: 32px; color: var(--muted); }
+
+/* older versions */
+.older { font-size: 13.5px; color: var(--muted); }
+.older summary { cursor: pointer; width: fit-content; }
+.older summary:hover { color: var(--fg); }
+.older ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 10px; }
+.older li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; min-width: 0; }
+.older-v { color: var(--fg); min-width: 7em; font-variant-numeric: tabular-nums; }
+.older-v .size { color: var(--muted); }
+.older-sha { flex-basis: 100%; font-size: 11.5px; overflow-wrap: anywhere; }
+.older-note { margin: 10px 0 0; }
+
+/* password-protected tab and downloads: files are decrypted in the browser */
+.gate { margin-top: 40px; max-width: 420px; }
+.gate h3 { font-size: 19px; font-weight: 600; }
+.gate p { margin: 6px 0 20px; color: var(--muted); }
+.gate label, .lock label { display: block; font-size: 13.5px; font-weight: 500; margin-bottom: 6px; }
+.pw-row { display: flex; gap: 8px; max-width: 420px; }
+.pw-row input { flex: 1 1 auto; min-width: 0; height: 38px; font: 14px var(--font-sans); padding: 0 12px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--fg); border-radius: var(--radius); }
+.msg { font-size: 13.5px; color: var(--muted); }
+.msg:empty { display: none; }
+.msg.bad { color: var(--error); }
+.gate .msg { margin-top: 10px; }
+.tool > .msg { grid-column: 2 / -1; margin-top: 12px; }
+.unlocked-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; padding: 28px 0 14px; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--muted); }
 
 /* steps */
-.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; counter-reset: step; }
-.steps li { counter-increment: step; display: grid; gap: 8px; align-content: start; }
-.steps li::before { content: counter(step); width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font: 600 14px var(--font-sans); color: var(--accent); background: var(--accent-soft); }
-.steps h3 { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; counter-reset: step; }
+.steps li { counter-increment: step; display: grid; gap: 6px; align-content: start; border-top: 1px solid var(--line-strong); padding-top: 16px; }
+.steps h3 { font-size: 15.5px; font-weight: 600; letter-spacing: -0.01em; }
+.steps h3::before { content: counter(step) ". "; }
 .steps p { margin: 0; color: var(--muted); font-size: 14.5px; }
 
 /* faq */
-.faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
-.faq details { border-bottom: 1px solid var(--line); padding: 4px 0; }
-.faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; font-weight: 500; }
+.faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; font-weight: 500; }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; color: var(--muted); font-size: 20px; line-height: 1; }
+.faq summary::after { content: "+"; color: var(--muted); font-size: 18px; line-height: 1.3; }
 .faq details[open] summary::after { content: "\2212"; }
-.faq p { margin: 0 0 16px; color: var(--muted); font-size: 14.5px; max-width: 62ch; }
-code { font-family: var(--font-mono); font-size: 0.88em; }
-.faq code { background: var(--bg); border: 1px solid var(--line); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; color: var(--fg); }
+.faq p { margin: 0 0 18px; color: var(--muted); font-size: 14.5px; max-width: 62ch; }
+.faq code { color: var(--fg); overflow-wrap: anywhere; }
 
 footer { border-top: 1px solid var(--line); padding-block: 28px 40px; font-size: 13.5px; color: var(--muted); }
 footer .container { display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: space-between; }
@@ -200,44 +217,28 @@ footer a { color: var(--muted); }
 footer a:hover { color: var(--fg); }
 
 @media (max-width: 960px) {
-  .hero { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-block: 44px 44px; }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 44px; padding-block: 48px; }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .controls { flex-direction: column-reverse; align-items: stretch; }
+  .search { margin: 0; flex: none; }
 }
-@media (max-width: 760px) {
-  .tools, .faq { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 700px) {
+  .faq { grid-template-columns: minmax(0, 1fr); }
   .nav a:not(.keep) { display: none; }
-  .top-search { display: none; }
-  .search { margin-left: 0; flex: 1 1 100%; }
   .band { padding-block: 48px; }
-  .section-head h2 { font-size: 26px; }
+  .tool { grid-template-columns: minmax(0, 1fr); }
+  .ico { display: none; }
+  .tool-side { grid-template-columns: auto 1fr; align-items: center; gap: 14px; margin-top: 14px; text-align: left; }
+  .more, .tool > .msg { grid-column: 1; }
 }
 @media (max-width: 460px) {
-  .container { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .container { padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px)); }
   .steps { grid-template-columns: minmax(0, 1fr); gap: 22px; }
-  .tool { padding: 18px; }
+  .meta div { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .logo small { display: none; }
   .pv-panel.opt { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .tool, .btn { transition: none; } }
-/* Password-protected download (SADA Download): the file is decrypted in the browser. */
-.lock { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; }
-.lock input { flex: 1 1 160px; min-width: 0; height: 40px; font: 14px var(--font-sans); padding: 0 12px; border: 1px solid var(--line-strong); background: var(--bg); color: var(--fg); border-radius: 8px; }
-.lock input::placeholder { color: var(--muted); }
-.lock .btn-primary { flex: 0 1 auto; }
-.lock-msg { width: 100%; min-height: 1.2em; font-size: 13px; color: var(--muted); }
-.lock-msg.bad { color: #d64545; }
-.lock-src { font-size: 13px; color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; font-family: inherit; }
-.lock-src:hover { color: var(--fg); }
-.older { width: 100%; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 8px; }
-.older summary { cursor: pointer; }
-.older summary:hover { color: var(--fg); }
-    .older-open { margin-top: 12px; }
-    .older-open a.lock-src { text-decoration: none; }
-.older ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
-.older li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; min-width: 0; }
-.older-v { color: var(--fg); min-width: 7em; }
-.older-sha { flex-basis: 100%; font-size: 11px; overflow-wrap: anywhere; color: var(--muted); }
-.older-note { margin: 8px 0 0; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, .toggle::before { transition: none; } }
 </style>
 </head>
 <body>
@@ -245,26 +246,21 @@ footer a:hover { color: var(--fg); }
 <header class="topbar">
   <div class="container">
     <a class="logo" href="#top" aria-label="SADA Engineering, back to top">
-      <span class="logo-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4h16M4 20h16M7 4v16M17 4v16M4 12h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+      <span class="logo-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4h16M4 20h16M7 4v16M17 4v16M4 12h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
       <span>SADA Engineering <small id="site-tag">App Store</small></span>
     </a>
     <nav class="nav" aria-label="Page sections">
       <a href="#tools" class="keep">Tools</a>
+      <a href="#private">Browser &amp; Download</a>
       <a href="#install">Installation</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <label class="top-search" for="tq">
-      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-      <input id="tq" type="search" placeholder="Search tools" aria-label="Search tools" autocomplete="off">
-      <kbd aria-hidden="true">/</kbd>
-    </label>
   </div>
 </header>
 
 <main id="top">
   <div class="container hero">
     <div>
-      <span class="eyebrow">Revit 2023 to 2027 &middot; ETABS &middot; Android</span>
       <h1>Revit add-ins for faster structural and architectural drawings</h1>
       <p class="lede">Automatic dimensions, steel takeoff, room finishes, model checks and more. Every tool installs in about a minute into your own Windows account, so you never need an administrator password.</p>
       <div class="hero-actions">
@@ -272,9 +268,9 @@ footer a:hover { color: var(--fg); }
         <a class="btn btn-secondary" href="#install">How installation works</a>
       </div>
       <ul class="facts">
-        <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>No admin rights</li>
-        <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Finds your Revit versions</li>
-        <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>SHA-256 on every file</li>
+        <li>Revit 2023 to 2027</li>
+        <li>No admin rights</li>
+        <li>SHA-256 on every file</li>
       </ul>
     </div>
 
@@ -342,38 +338,53 @@ footer a:hover { color: var(--fg); }
           <text class="dt" x="66" y="164" transform="rotate(-90 66 164)">5000</text><text class="dt" x="66" y="236" transform="rotate(-90 66 236)">4000</text>
         </g>
       </svg>
-      <div class="pv-status"><span class="dot"></span>12 columns and 7 grids dimensioned in one click</div>
+      <div class="pv-status">12 columns and 7 grids dimensioned in one click</div>
     </figure>
   </div>
 
-  <section id="tools" class="band band-alt" aria-labelledby="tools-h">
+  <section id="tools" class="band" aria-labelledby="tools-h">
     <div class="container">
       <div class="section-head">
-        <div>
-          <h2 id="tools-h">Tools</h2>
-          <p>Download a setup file, run it, and the tool appears in Revit the next time it starts.</p>
-        </div>
+        <h2 id="tools-h">Tools</h2>
+        <p>Download a setup file, run it, and the tool appears in Revit the next time it starts.</p>
       </div>
       <div class="controls">
-        <div class="seg" role="group" aria-label="Filter by category" id="filters"></div>
+        <div class="tabs" role="group" aria-label="Tool categories" id="filters"></div>
         <label class="search" for="q">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-          <input id="q" type="search" placeholder="Search tools, features or a Revit year" aria-label="Search tools" autocomplete="off">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <input id="q" type="search" placeholder="Search tools" aria-label="Search tools" autocomplete="off">
+          <kbd aria-hidden="true">/</kbd>
         </label>
       </div>
       <p class="result" id="result" role="status" aria-live="polite" hidden></p>
-      <div class="tools" id="list"></div>
-      <div class="empty" id="empty" hidden>No tool matches that search. Try a product name, a feature such as <em>dimensions</em> or <em>lisp</em>, or a year such as 2025. <button type="button" class="linkbtn" data-clear>Clear search</button></div>
+      <div id="list"></div>
+      <p class="empty" id="empty" hidden>No tool matches that search. Try a product name, a feature such as <em>dimensions</em> or <em>lisp</em>, or a year such as 2025. <button type="button" class="linkbtn" data-clear>Clear search</button></p>
+
+      <!-- Password-protected tab: the cards are drawn only after the password has opened a file. -->
+      <div id="private" hidden>
+        <form class="gate" id="gate" autocomplete="off">
+          <h3>Browser &amp; Download</h3>
+          <p>These apps are password protected. Enter the password to see and download them.</p>
+          <label for="gate-pw">Password</label>
+          <div class="pw-row">
+            <input id="gate-pw" name="pw" type="password" autocomplete="off" required>
+            <button class="btn btn-primary" type="submit">Unlock</button>
+          </div>
+          <div class="msg" id="gate-msg" role="status" aria-live="polite"></div>
+        </form>
+        <div id="unlocked" hidden>
+          <div class="unlocked-bar"><span>Unlocked until you close or reload this page.</span><button type="button" class="linkbtn" id="relock">Lock</button></div>
+          <div id="private-list"></div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section id="install" class="band" aria-labelledby="install-h">
+  <section id="install" class="band band-alt" aria-labelledby="install-h">
     <div class="container">
       <div class="section-head">
-        <div>
-          <h2 id="install-h">How installation works</h2>
-          <p>About a minute per tool. Nothing is written outside your own Windows user folder.</p>
-        </div>
+        <h2 id="install-h">How installation works</h2>
+        <p>About a minute per tool. Nothing is written outside your own Windows user folder.</p>
       </div>
       <ol class="steps">
         <li><h3>Download the setup file</h3><p>Choose a tool above and save its setup file. Windows 10 or 11, 64-bit.</p></li>
@@ -384,9 +395,9 @@ footer a:hover { color: var(--fg); }
     </div>
   </section>
 
-  <section id="faq" class="band band-alt" aria-labelledby="faq-h">
+  <section id="faq" class="band" aria-labelledby="faq-h">
     <div class="container">
-      <div class="section-head"><div><h2 id="faq-h">Questions</h2></div></div>
+      <div class="section-head"><h2 id="faq-h">Questions</h2></div>
       <div class="faq">
         <div>
           <details><summary>Where are the files installed?</summary><p>Revit add-ins go to <code>%APPDATA%\Autodesk\Revit\Addins\&lt;year&gt;</code>. The ETABS Toolkit, Column Studio, File Renamer Pro, SD Labeller and Lisp Injector go to <code>%LOCALAPPDATA%\Programs</code>. CSI AI Chat goes to <code>%LOCALAPPDATA%\SADA\CsiMcp</code>. Lisp Bar is an AutoCAD add-in in <code>%APPDATA%\Autodesk\ApplicationPlugins</code>. Struct Helper PC is portable and runs from wherever you unzip it.</p></details>
@@ -395,7 +406,7 @@ footer a:hover { color: var(--fg); }
         </div>
         <div>
           <details><summary>Which tools need an activation key?</summary><p>Struct, Steel and Arch are activated separately. The Parapet Tool uses the Struct key. The ETABS Toolkit, CSI AI Chat, Column Studio, File Renamer Pro, SD Labeller, Lisp Injector, Lisp Bar and the Struct Helper apps need no key.</p></details>
-          <details><summary>Why does Windows SmartScreen warn me?</summary><p>SmartScreen warns about setup files that are not yet widely downloaded. Choose More info, then Run anyway. You can confirm the file is genuine by checking its SHA-256, shown under Install details on each tool.</p></details>
+          <details><summary>Why does Windows SmartScreen warn me?</summary><p>SmartScreen warns about setup files that are not yet widely downloaded. Choose More info, then Run anyway. You can confirm the file is genuine by checking its SHA-256, shown under Details on each tool.</p></details>
           <details><summary>How do I check a download?</summary><p>In PowerShell run <code>Get-FileHash .\SetupFile.exe</code>. The hash it prints must match the SHA-256 listed for that tool.</p></details>
         </div>
       </div>
@@ -471,7 +482,7 @@ var ITEMS = [
     desc: "Cleans lecture recordings (audio or video files): AI removal of noise and room echo, optional background-music removal, locks onto the lecturer's voice and lowers other talkers, evens out a distant voice and can shorten long pauses. Compare original and cleaned with A/B playback at up to 2x speed without the chipmunk voice. The AI models run offline on your PC.",
     compat: ["Windows 10 / 11 (64-bit)"], where: "%LOCALAPPDATA%\\Programs\\SADA LecturePure",
     sha: "0341f0162f4346ae8a064f7e096c57a531242bbcecc12aed63c30e3711a390da", tag: "lecturepure-v1.1.0", badge: "New" },
-  { name: "SADA Browser", group: "apps", icon: "browser", kind: "Windows web browser", file: "SADA_Browser_Setup.exe", size: "3.9 MB", version: "1.0.0",
+  { name: "SADA Browser", group: "private", icon: "browser", kind: "Windows web browser", locked: "SADA Browser", file: "SADA_Browser_Setup.exe", size: "3.9 MB", version: "1.0.0",
     desc: "A light web browser on Microsoft Edge’s engine, for when Chrome eats your memory. Tabs you aren’t looking at go to sleep after 30 seconds and are unloaded after 10 minutes: about 60% less memory than Chrome with 10 tabs open. Ads, trackers and pop-ups are blocked with the EasyList, uBlock and AdGuard lists built in, downloads and videos go straight to SADA Download, and bookmarks import from Chrome. Tab groups, history, per-site settings, saved passwords behind Windows Hello. No Google sign-in, sync or extensions.",
     compat: ["Windows 10 / 11 (64-bit)", "WebView2 Runtime"], where: "%LOCALAPPDATA%\\Programs\\SADA Browser",
     sha: "cbe98ee6e838f8b41776b530a968bfe8140d142138573a49b8c22092a9f82439", tag: "browser-v1.0.0", badge: "New" },
@@ -500,12 +511,12 @@ var ITEMS = [
     compat: ["Windows 10 / 11"], where: "%LOCALAPPDATA%\\Programs\\File Renamer Pro",
     sha: "a2ebdb6a5d27592b1fb8447852c6b7361317ee0a6f6882d215f3e8604ab91fa8", badge: "New" },
   // Password-protected: file, size, version, sha and the dl/*.sada files come from LOCKED below.
-  { name: "SADA Download", group: "apps", icon: "download", kind: "Windows app", locked: "SADA Download",
-    desc: "Fast downloads over many connections with crash-safe resume, videos, torrents, schedules and a browser extension for Chrome, Edge, Brave and Firefox. No accounts, no tracking. Password needed to download.",
+  { name: "SADA Download", group: "private", icon: "download", kind: "Windows app", locked: "SADA Download",
+    desc: "Fast downloads over many connections with crash-safe resume, videos, torrents, schedules and a browser extension for Chrome, Edge, Brave and Firefox. No accounts, no tracking.",
     compat: ["Windows 10 / 11", "Chrome / Edge / Firefox"], where: "%LOCALAPPDATA%\\Programs\\SADA Download",
     badge: "New" },
-  { name: "SADA Download for Android", group: "apps", icon: "download", kind: "Android app", locked: "SADA Download for Android",
-    desc:"Fast downloads over many connections with resume, groups, speed limits and a schedule, torrents, cloud links (Drive, Dropbox, MediaFire) and whole profiles, and a Chrome-style browser with ad, tracker, pop-up and video-ad blocking, saved passwords, tab groups and secure DNS that downloads videos from YouTube, Facebook, Instagram, TikTok, Telegram channels and more. Manga and webtoon chapters with a library and Arabic speech bubbles, an EPUB and PDF reader, podcasts, its own player with Watch together and Cast to TV, themes and Arabic. Password needed to download.",
+  { name: "SADA Download for Android", group: "private", icon: "download", kind: "Android app", locked: "SADA Download for Android",
+    desc:"Fast downloads over many connections with resume, groups, speed limits and a schedule, torrents, cloud links (Drive, Dropbox, MediaFire) and whole profiles, and a Chrome-style browser with ad, tracker, pop-up and video-ad blocking, saved passwords, tab groups and secure DNS that downloads videos from YouTube, Facebook, Instagram, TikTok, Telegram channels and more. Manga and webtoon chapters read out of sight (no spoilers) with a library and Arabic speech bubbles, an EPUB and PDF reader, podcasts, its own player with Continue watching, Watch together and Cast to TV, themes and Arabic.",
     compat: ["Android 8+"], where: "Open the APK on your phone and allow \"Install unknown apps\"",
     badge: "Updated" },
   { name: "SadaStreamerX", group: "apps", icon: "play", kind: "Android app", locked: "SadaStreamerX",
@@ -516,6 +527,8 @@ var ITEMS = [
 // Password-protected downloads, newest version first; the newest 3 stay on the site.
 // Written by release-tools\Publish-LockedDownload.ps1: keep it plain JSON between the markers.
 var LOCKED = /*LOCKED-JSON-START*/{
+  "SADA Browser": [
+  ],
   "SADA Download": [
     { "version": "0.5.2-r6", "file": "SADA_Download_Setup.exe", "size": "22.6 MB", "sha": "803033632b79f120bb4ce81d0f80828b14bd5feedd31be027b2ef56828d35547",
       "enc": ["dl/SADA_Download_Setup_0.5.2-r6.exe.sada.1", "dl/SADA_Download_Setup_0.5.2-r6.exe.sada.2", "dl/SADA_Download_Setup_0.5.2-r6.exe.sada.3"],
@@ -528,15 +541,15 @@ var LOCKED = /*LOCKED-JSON-START*/{
       "source": "dl/SADA_Download_source_0.5.2.zip.sada", "sourceName": "SADA_Download_source_0.5.2.zip" }
   ],
   "SADA Download for Android": [
-    { "version": "0.6.1", "file": "SADA_Download_Android.apk", "size": "94.0 MB", "sha": "87143f407370cf3d9662ea239d7efc2da4ef3bd44c52f77cafc130cfdd134e6a",
+    { "version": "0.6.3", "file": "SADA_Download_Android.apk", "size": "94.1 MB", "sha": "cdefbdc172d9aa32984e5a18594f641d8cd8859809fce9399bfa06661b04262d",
+      "enc": ["dl/SADA_Download_Android_0.6.3.apk.sada.1", "dl/SADA_Download_Android_0.6.3.apk.sada.2", "dl/SADA_Download_Android_0.6.3.apk.sada.3", "dl/SADA_Download_Android_0.6.3.apk.sada.4", "dl/SADA_Download_Android_0.6.3.apk.sada.5", "dl/SADA_Download_Android_0.6.3.apk.sada.6", "dl/SADA_Download_Android_0.6.3.apk.sada.7", "dl/SADA_Download_Android_0.6.3.apk.sada.8", "dl/SADA_Download_Android_0.6.3.apk.sada.9", "dl/SADA_Download_Android_0.6.3.apk.sada.10", "dl/SADA_Download_Android_0.6.3.apk.sada.11", "dl/SADA_Download_Android_0.6.3.apk.sada.12"],
+      "source": "dl/SADA_Download_Android_source_0.6.3.zip.sada", "sourceName": "SADA_Download_Android_source_0.6.3.zip" },
+    { "version": "0.6.1", "file": "SADA_Download_Android_0.6.1.apk", "size": "94.0 MB", "sha": "87143f407370cf3d9662ea239d7efc2da4ef3bd44c52f77cafc130cfdd134e6a",
       "enc": ["dl/SADA_Download_Android_0.6.1.apk.sada.1", "dl/SADA_Download_Android_0.6.1.apk.sada.2", "dl/SADA_Download_Android_0.6.1.apk.sada.3", "dl/SADA_Download_Android_0.6.1.apk.sada.4", "dl/SADA_Download_Android_0.6.1.apk.sada.5", "dl/SADA_Download_Android_0.6.1.apk.sada.6", "dl/SADA_Download_Android_0.6.1.apk.sada.7", "dl/SADA_Download_Android_0.6.1.apk.sada.8", "dl/SADA_Download_Android_0.6.1.apk.sada.9", "dl/SADA_Download_Android_0.6.1.apk.sada.10", "dl/SADA_Download_Android_0.6.1.apk.sada.11", "dl/SADA_Download_Android_0.6.1.apk.sada.12"],
       "source": "dl/SADA_Download_Android_source_0.6.1.zip.sada", "sourceName": "SADA_Download_Android_source_0.6.1.zip" },
     { "version": "0.6.0", "file": "SADA_Download_Android_0.6.0.apk", "size": "94.0 MB", "sha": "c7c6253483692e6f78ea8f73c205ec7d526711332604ec4b361853fc7e347324",
       "enc": ["dl/SADA_Download_Android_0.6.0.apk.sada.1", "dl/SADA_Download_Android_0.6.0.apk.sada.2", "dl/SADA_Download_Android_0.6.0.apk.sada.3", "dl/SADA_Download_Android_0.6.0.apk.sada.4", "dl/SADA_Download_Android_0.6.0.apk.sada.5", "dl/SADA_Download_Android_0.6.0.apk.sada.6", "dl/SADA_Download_Android_0.6.0.apk.sada.7", "dl/SADA_Download_Android_0.6.0.apk.sada.8", "dl/SADA_Download_Android_0.6.0.apk.sada.9", "dl/SADA_Download_Android_0.6.0.apk.sada.10", "dl/SADA_Download_Android_0.6.0.apk.sada.11", "dl/SADA_Download_Android_0.6.0.apk.sada.12"],
-      "source": "dl/SADA_Download_Android_source_0.6.0.zip.sada", "sourceName": "SADA_Download_Android_source_0.6.0.zip" },
-    { "version": "0.5.0", "file": "SADA_Download_Android_0.5.0.apk", "size": "93.9 MB", "sha": "30f76f4cba901aba3672b64c214d81fd4798a61228edb738575dd5aaeffc3925",
-      "enc": ["dl/SADA_Download_Android_0.5.0.apk.sada.1", "dl/SADA_Download_Android_0.5.0.apk.sada.2", "dl/SADA_Download_Android_0.5.0.apk.sada.3", "dl/SADA_Download_Android_0.5.0.apk.sada.4", "dl/SADA_Download_Android_0.5.0.apk.sada.5", "dl/SADA_Download_Android_0.5.0.apk.sada.6", "dl/SADA_Download_Android_0.5.0.apk.sada.7", "dl/SADA_Download_Android_0.5.0.apk.sada.8", "dl/SADA_Download_Android_0.5.0.apk.sada.9", "dl/SADA_Download_Android_0.5.0.apk.sada.10", "dl/SADA_Download_Android_0.5.0.apk.sada.11", "dl/SADA_Download_Android_0.5.0.apk.sada.12"],
-      "source": "dl/SADA_Download_Android_source_0.5.0.zip.sada", "sourceName": "SADA_Download_Android_source_0.5.0.zip" }
+      "source": "dl/SADA_Download_Android_source_0.6.0.zip.sada", "sourceName": "SADA_Download_Android_source_0.6.0.zip" }
   ],
   "SadaStreamerX": [
     { "version": "0.4.1", "file": "SadaStreamerX.apk", "size": "4.0 MB", "sha": "579205cf3de7587265b0aa307581d1c44c0a71008dd1eb6c7864c9f6aab99acd",
@@ -547,7 +560,8 @@ var LOCKED = /*LOCKED-JSON-START*/{
 // A locked card shows its newest version; the others are listed under "Older versions".
 ITEMS.forEach(function (a) {
   if (typeof a.locked !== "string") return;
-  var v = LOCKED[a.locked], cur = v[0];
+  var v = LOCKED[a.locked] || [], cur = v[0];
+  if (!cur) { a.locked = null; return; }   // no locked version yet
   a.file = cur.file; a.size = cur.size; a.version = cur.version; a.sha = cur.sha;
   a.locked = { enc: cur.enc, source: cur.source, sourceName: cur.sourceName, older: v.slice(1) };
 });
@@ -570,7 +584,35 @@ var TAGS = {
   "SADA Download for Android": "download manager downloader video youtube mp3 subtitles playlists ad blocker browser phone apk torrent manga webtoon podcast epub pdf telegram drive mediafire",
   "SadaStreamerX": "streamer player movies series anime tv shows episodes watch phone apk sab7a"
 };
-var GROUP_LABEL = {}; GROUPS.forEach(function (g) { GROUP_LABEL[g.id] = g.label; });
+// One or two plain sentences per tool for the list; the full text (desc) is under Details.
+// A tool without a line here shows the start of its desc.
+var SUMMARY = {
+  "SADA Struct Toolbox": "Automatic dimensions for columns, beams, grids and foundations, with model checks, ETABS comparison and export, batch sheet export and an AI assistant inside Revit.",
+  "SADA Steel Toolbox": "Centreline dimensions, piece marks, steel takeoff, member checks to AISC 360 and EC3, and SAP2000 export.",
+  "SADA Arch Toolbox": "Rooms, finishes, door and window marks, wall and room dimensions, interior elevations, sheets and model health.",
+  "SADA Parapet Tool": "Places parapet posts and beams along the parapet walls of a linked architectural model. Uses your Struct activation key.",
+  "SADA ETABS Toolkit": "Builds slabs from beam bays and fixes beams that look connected but are not, in a running ETABS model or a .s2k file.",
+  "SADA CSI AI Chat": "An AI assistant beside ETABS, SAP2000 or SAFE that reads results, explains warnings and compares scenarios on a copy. Read only until you allow changes.",
+  "SADA Column Studio": "Compares structural columns between the ETABS model, Revit and the drawings, and marks schedule changes with revision clouds.",
+  "SADA LecturePure": "Cleans lecture recordings: removes noise, echo and background music, and evens out the lecturer’s voice. Runs offline.",
+  "SADA Browser": "A light web browser that puts unused tabs to sleep to save memory, with ad, tracker and pop-up blocking built in.",
+  "SADA SD Labeller": "Writes the SD sheet number under every column on a tower key plan, read straight from the SD sheet PDFs.",
+  "SADA Lisp Injector": "Search your LISP folders by name, command or purpose, and load your favourites into every drawing you open.",
+  "SADA Lisp Bar": "Your LISP routines as AutoCAD ribbon buttons and a tools palette, with an AI assistant that can read and edit the drawing when you allow it.",
+  "SADA Struct Helper PC": "Engineering calculator with 26 structural tools for concrete, steel, foundations, loads and estimating. Unzip and run.",
+  "SADA Struct Helper Android": "The same calculator and 26 structural tools on your phone, with PDF calculation reports.",
+  "File Renamer Pro": "Bulk-rename drawings by changing only the parts of the name you pick, with live preview, duplicate checks and undo.",
+  "SADA Download": "Fast, resumable downloads for files, videos and torrents, with schedules and an extension for Chrome, Edge, Brave and Firefox.",
+  "SADA Download for Android": "Fast, resumable downloads for files, videos and torrents on your phone, with a built-in browser, reader and player.",
+  "SadaStreamerX": "Browse movies, series and anime with posters and episodes, played from the sites you add yourself. Password needed to download."
+};
+// The password-protected tab: every tool with group "private".
+var PRIVATE_LABEL = "Browser & Download";
+// Encrypted files sit next to this page on GitHub; the App Store copy runs on Google's servers and needs the full address.
+var DL_BASE = /\.github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname) ? "" : "https://abdalla0120.github.io/sada-installers/";
+
+var GROUP_LABEL = { "private": PRIVATE_LABEL }; GROUPS.forEach(function (g) { GROUP_LABEL[g.id] = g.label; });
+function $(id) { return document.getElementById(id); }
 // lower-case, punctuation to spaces: "File-Renamer" and "file renamer" match the same way
 function norm(s) { return String(s).toLowerCase().replace(/[^a-z0-9؀-ۿ]+/g, " ").trim(); }
 function terms(q) { return norm(q).split(" ").filter(Boolean); }
@@ -583,74 +625,121 @@ function mark(text, words) {
   return h.split(/(&[a-z]+;)/).map(function (part) { return /^&[a-z]+;$/.test(part) ? part : part.replace(rx, "<mark>$1</mark>"); }).join("");
 }
 function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-var DL_ICON = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.5v7.5m0 0L5 7m3 3l3-3M3 13h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function summary(a) {
+  if (SUMMARY[a.name]) return SUMMARY[a.name];
+  return a.desc.length <= 190 ? a.desc : a.desc.slice(0, 180).replace(/\s+\S*$/, "") + "…";
+}
+var DL_ICON = '<svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.5v7.5m0 0L5 7m3 3l3-3M3 13h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function lockIcon(open) {
+  return '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.2" stroke="currentColor" stroke-width="1.4"/><path d="M5.2 7V4.8a2.8 2.8 0 0 1 ' + (open ? '5.4-1' : '5.6 0V7') + '" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
+}
 
 function card(a, i) {
-  var badge = a.badge ? '<span class="badge' + (a.badge === "Updated" ? " updated" : "") + '">' + esc(a.badge) + '</span>' : "";
   var search = norm([a.name, a.kind, a.desc, a.file, GROUP_LABEL[a.group], TAGS[a.name] || "", a.badge || ""].concat(a.compat).join(" "));
   if (/revit 2023 to 2027/.test(search)) search += " 2023 2024 2025 2026 2027";
   if (/revit 2023 to 2025/.test(search)) search += " 2023 2024 2025";
+  var label = 'aria-label="Download ' + esc(a.name) + '"', inTab = a.group === "private", get;
+  if (a.locked) get = '<button class="btn btn-secondary" type="button" ' + (inTab ? 'data-get="file"' : 'data-ask') + ' ' + label + '>' + DL_ICON + 'Download</button>';
+  else get = '<a class="btn btn-secondary" ' + label + ' href="' + (a.tag ? TAG_REL + a.tag + "/" : REL) + a.file + '">' + DL_ICON + 'Download</a>';
   return '<article class="tool" data-i="' + i + '" data-group="' + a.group + '" data-search=" ' + esc(search) + ' ">' +
-    '<div class="tool-head"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">' + ICONS[a.icon] + '</svg></span>' +
-      '<div class="tool-id"><h3>' + esc(a.name) + '</h3><div class="kind">' + esc(a.kind) + ' &middot; v' + esc(a.version) + '</div></div>' + badge + '</div>' +
-    '<p class="desc">' + esc(a.desc) + '</p>' +
-    '<div class="compat">' + a.compat.map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join("") + '</div>' +
-    '<dl class="meta" id="meta-' + i + '" hidden>' +
-      '<div><dt>File</dt><dd>' + esc(a.file) + '</dd></div>' +
-      '<div><dt>Installs to</dt><dd>' + esc(a.where) + '</dd></div>' +
-      '<div><dt>SHA-256</dt><dd class="hash"><code>' + a.sha + '</code><button class="copy" type="button" data-sha="' + a.sha + '" aria-label="Copy the SHA-256 of ' + esc(a.name) + '">Copy</button></dd></div>' +
-    '</dl>' +
-    (a.locked ? lockedFoot(a, i) :
-    '<div class="tool-foot"><a class="btn btn-primary" href="' + (a.tag ? TAG_REL + a.tag + "/" : REL) + a.file + '">' + DL_ICON + esc(a.btn || "Download") + ' <span class="size">' + a.size + '</span></a>' +
-      '<button class="btn btn-quiet" type="button" data-meta="meta-' + i + '" aria-expanded="false" aria-controls="meta-' + i + '">Install details</button></div>') +
+    '<span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">' + ICONS[a.icon] + '</svg></span>' +
+    '<div class="tool-main">' +
+      '<h4><span class="name">' + esc(a.name) + '</span>' + (a.badge ? '<span class="badge">' + esc(a.badge) + '</span>' : '') + '</h4>' +
+      '<p class="desc">' + esc(summary(a)) + '</p>' +
+      '<p class="compat"><span>' + esc(a.kind) + '</span>' + a.compat.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join("") + '</p>' +
+      '<button class="toggle" type="button" data-meta="meta-' + i + '" aria-expanded="false" aria-controls="meta-' + i + '" aria-label="Details of ' + esc(a.name) + '">Details</button>' +
+    '</div>' +
+    '<div class="tool-side">' + get + '<span class="ver">' + esc(a.version) + ' &middot; ' + esc(a.size) + '</span></div>' +
+    (a.locked && inTab ? '<div class="msg" role="status" aria-live="polite"></div>' : '') +
+    '<div class="more" id="meta-' + i + '" hidden>' +
+      (a.locked && !inTab ? askForm(a, i) : '') +
+      '<p class="full">' + esc(a.desc) + '</p>' +
+      '<dl class="meta">' +
+        '<div><dt>File</dt><dd>' + esc(a.file) + '</dd></div>' +
+        '<div><dt>Installs to</dt><dd>' + esc(a.where) + '</dd></div>' +
+        '<div><dt>SHA-256</dt><dd class="hash"><code>' + a.sha + '</code><button class="linkbtn copy" type="button" data-sha="' + a.sha + '" aria-label="Copy the SHA-256 of ' + esc(a.name) + '">Copy</button></dd></div>' +
+        (a.locked && a.locked.source ? '<div><dt>Source code</dt><dd><button class="linkbtn copy" type="button" data-get="source">Download the source (GPL-3.0)</button></dd></div>' : '') +
+      '</dl>' +
+      (a.locked ? olderList(a) : '') +
+    '</div>' +
   '</article>';
 }
 
 // ---- Password-protected downloads -------------------------------------------------------------
 // The file on the server is "SADA1" | salt(16) | iv(16) | AES-256-CBC ciphertext | HMAC-SHA256(32);
 // PBKDF2-SHA256(password, salt, 310000) gives the AES key and the HMAC key (encrypt_download.ps1).
-function lockedFoot(a, i) {
-  return '<form class="tool-foot lock" data-lock="' + i + '" autocomplete="off">' +
-    '<input type="password" name="pw" placeholder="Download password" aria-label="Download password for ' + esc(a.name) + '" required>' +
-    '<button class="btn btn-primary" type="submit">' + DL_ICON + 'Download <span class="size">' + a.size + '</span></button>' +
-    '<button class="btn btn-quiet" type="button" data-meta="meta-' + i + '" aria-expanded="false" aria-controls="meta-' + i + '">Install details</button>' +
-    '<div class="lock-msg" role="status" aria-live="polite"></div>' +
-    (a.locked.source ? '<button class="lock-src" type="button" data-src="' + i + '">Source code (GPL-3.0), same password</button>' : '') +
-    olderList(a) +
-  '</form>';
+// Tools in the protected tab use the password typed there; a locked tool elsewhere asks in its Details.
+var PW = null;   // in memory only: gone when the page is closed or reloaded
+function askForm(a, i) {
+  return '<form class="lock" data-lock autocomplete="off"><label for="pw-' + i + '">Download password</label>' +
+    '<div class="pw-row"><input id="pw-' + i + '" type="password" name="pw" autocomplete="off" required>' +
+    '<button class="btn btn-primary" type="submit">Download</button></div>' +
+    '<div class="msg" role="status" aria-live="polite" style="margin-top:8px"></div></form>';
 }
 function olderList(a) {
   var o = a.locked.older || [];
   if (!o.length) return "";
   return '<details class="older"><summary>Older versions (' + o.length + ')</summary><ul>' +
     o.map(function (v, k) {
-      return '<li><span class="older-v">v' + esc(v.version) + ' <span class="size">' + esc(v.size) + '</span></span>' +
-        '<button class="lock-src" type="button" data-old="' + k + '" aria-label="Download ' + esc(a.name) + ' version ' + esc(v.version) + '">Download</button>' +
-        (v.source ? '<button class="lock-src" type="button" data-oldsrc="' + k + '" aria-label="Source code of ' + esc(a.name) + ' version ' + esc(v.version) + '">Source</button>' : '') +
+      return '<li><span class="older-v">' + esc(v.version) + ' <span class="size">&middot; ' + esc(v.size) + '</span></span>' +
+        '<button class="linkbtn" type="button" data-get="old:' + k + '" aria-label="Download ' + esc(a.name) + ' version ' + esc(v.version) + '">Download</button>' +
+        (v.source ? '<button class="linkbtn" type="button" data-get="oldsrc:' + k + '" aria-label="Source code of ' + esc(a.name) + ' version ' + esc(v.version) + '">Source</button>' : '') +
         '<code class="older-sha" title="SHA-256">' + esc(v.sha) + '</code></li>';
     }).join("") +
-    '</ul><p class="older-note">Same password. The newest 3 versions are kept here.</p></details>';
+    '</ul><p class="older-note">The newest 3 versions are kept here.</p></details>';
 }
 var ITER = 310000;
+async function keyBits(pw, salt) {
+  var base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveBits"]);
+  return new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", salt: salt, iterations: ITER, hash: "SHA-256" }, base, 512));
+}
+function isSada(data) { return String.fromCharCode.apply(null, data.subarray(0, 5)) === "SADA1"; }
+// The first n bytes of a file; the rest is not downloaded.
+async function fileHead(url, n) {
+  var r = await fetch(DL_BASE + url, { cache: "no-store" });
+  if (!r.ok) throw new Error("The password could not be checked (" + r.status + "). Try again.");
+  var rd = r.body.getReader(), out = new Uint8Array(n), at = 0;
+  while (at < n) {
+    var s = await rd.read(); if (s.done) break;
+    var part = s.value.subarray(0, n - at); out.set(part, at); at += part.length;
+  }
+  rd.cancel().catch(function () {});
+  if (at < n || !isSada(out)) throw new Error("The password could not be checked. Try again.");
+  return out;
+}
+// Right password = the first block of a locked APK or zip decrypts to a zip header ("PK" 3 4).
+// Nothing new is stored for this, so it follows the password the files were really locked with.
+async function passwordOpens(pw) {
+  var probe = null;
+  Object.keys(LOCKED).forEach(function (k) { LOCKED[k].forEach(function (v) {
+    [v.enc[0], v.source].forEach(function (p) { if (!probe && /\.(apk|zip)\.sada(\.1)?$/.test(p || "")) probe = p; });
+  }); });
+  if (!probe) throw new Error("The password could not be checked. Try again.");
+  var h = await fileHead(probe, 53), iv = h.slice(21, 37), block = h.slice(37, 53), bits = await keyBits(pw, h.slice(5, 21));
+  var aes = await crypto.subtle.importKey("raw", bits.slice(0, 32), "AES-CBC", false, ["encrypt", "decrypt"]);
+  // WebCrypto insists on padding, so a valid padding block is made to follow the one block we have.
+  var pad = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-CBC", iv: block }, aes, new Uint8Array(16).fill(16))).slice(0, 16);
+  var two = new Uint8Array(32); two.set(block); two.set(pad, 16);
+  var p = new Uint8Array(await crypto.subtle.decrypt({ name: "AES-CBC", iv: iv }, aes, two));
+  return p[0] === 0x50 && p[1] === 0x4B && p[2] === 3 && p[3] === 4;
+}
 async function openLocked(url, pw, onStep) {
   // A big file is stored in parts (each small enough to push); they are joined before the check.
   var parts = [].concat(url), bufs = [], total = 0;
   for (var k = 0; k < parts.length; k++) {
-    onStep(parts.length > 1 ? "Downloading... part " + (k + 1) + " of " + parts.length : "Downloading...");
-    var r = await fetch(parts[k], { cache: "no-store" });
+    onStep(parts.length > 1 ? "Downloading, part " + (k + 1) + " of " + parts.length + "…" : "Downloading…");
+    var r = await fetch(DL_BASE + parts[k], { cache: "no-store" });
     if (!r.ok) throw new Error("The file could not be fetched (" + r.status + ").");
     var b = new Uint8Array(await r.arrayBuffer()); bufs.push(b); total += b.length;
   }
   var data = bufs.length === 1 ? bufs[0] : new Uint8Array(total);
   if (bufs.length > 1) { var at = 0; bufs.forEach(function (b) { data.set(b, at); at += b.length; }); bufs = null; }
-  if (String.fromCharCode.apply(null, data.subarray(0, 5)) !== "SADA1" || data.length < 5 + 32 + 32) throw new Error("The file is damaged.");
+  if (data.length < 5 + 32 + 32 || !isSada(data)) throw new Error("The file is damaged.");
   var salt = data.subarray(5, 21), iv = data.subarray(21, 37), body = data.subarray(5, data.length - 32), tag = data.subarray(data.length - 32);
-  onStep("Checking the password...");
-  var base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveBits"]);
-  var bits = new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", salt: salt, iterations: ITER, hash: "SHA-256" }, base, 512));
+  onStep("Unlocking…");
+  var bits = await keyBits(pw, salt);
   var mac = await crypto.subtle.importKey("raw", bits.subarray(32, 64), { name: "HMAC", hash: "SHA-256" }, false, ["verify"]);
   if (!(await crypto.subtle.verify("HMAC", mac, tag, body))) { var e = new Error("Wrong password."); e.bad = true; throw e; }
-  onStep("Unlocking...");
   var aes = await crypto.subtle.importKey("raw", bits.subarray(0, 32), "AES-CBC", false, ["decrypt"]);
   return new Blob([await crypto.subtle.decrypt({ name: "AES-CBC", iv: iv }, aes, data.subarray(37, data.length - 32))]);
 }
@@ -659,52 +748,81 @@ function saveBlob(blob, name) {
   l.href = u; l.download = name; document.body.appendChild(l); l.click(); l.remove();
   setTimeout(function () { URL.revokeObjectURL(u); }, 60000);
 }
-async function unlock(form, which) {
-  var a = ITEMS[+form.getAttribute("data-lock")], msg = form.querySelector(".lock-msg"), pw = form.elements.pw.value;
-  var url = which === "source" ? a.locked.source : a.locked.enc, name = which === "source" ? a.locked.sourceName : a.file;
-  var m = /^(old|oldsrc):(\d+)$/.exec(which);
-  if (m) { var v = a.locked.older[+m[2]]; url = m[1] === "oldsrc" ? v.source : v.enc; name = m[1] === "oldsrc" ? v.sourceName : v.file; }
-  if (!pw) { form.elements.pw.focus(); return; }
-  var buttons = form.querySelectorAll("button"); buttons.forEach(function (b) { b.disabled = true; });
+// which: "file", "source", "old:<n>" or "oldsrc:<n>" (n = place in the older versions)
+async function getLocked(el, which) {
+  var a = ITEMS[+el.getAttribute("data-i")], msg = el.querySelector(".msg"), box = el.querySelector("input[name=pw]");
+  var pw = box ? box.value : PW;
+  if (!pw) { if (box) box.focus(); return; }
+  var m = /^(old|oldsrc):(\d+)$/.exec(which), v = m ? a.locked.older[+m[2]] : { enc: a.locked.enc, file: a.file, source: a.locked.source, sourceName: a.locked.sourceName };
+  var src = /^(source|oldsrc)/.test(which), url = src ? v.source : v.enc, name = src ? v.sourceName : v.file;
+  var buttons = el.querySelectorAll(".btn, [data-get]"); buttons.forEach(function (b) { b.disabled = true; });
   msg.classList.remove("bad");
   try {
-    var blob = await openLocked(url, pw, function (t) { msg.textContent = t; });
-    saveBlob(blob, name);
-    msg.textContent = "Unlocked: " + name + " is downloading.";
+    saveBlob(await openLocked(url, pw, function (t) { msg.textContent = t; }), name);
+    msg.textContent = name + " is ready and saving to your downloads.";
   } catch (err) {
-    msg.textContent = err.message || String(err); if (err.bad) { msg.classList.add("bad"); form.elements.pw.select(); }
+    msg.textContent = err.message || String(err); msg.classList.add("bad");
+    if (err.bad && box) box.select();
   } finally { buttons.forEach(function (b) { b.disabled = false; }); }
 }
-document.addEventListener("submit", function (e) { var f = e.target.closest("[data-lock]"); if (!f) return; e.preventDefault(); unlock(f, "file"); });
-document.addEventListener("click", function (e) { var b = e.target.closest("[data-src]"); if (!b) return; unlock(b.closest("[data-lock]"), "source"); });
+document.addEventListener("submit", function (e) {
+  var f = e.target.closest("[data-lock]"); if (!f) return;
+  e.preventDefault(); getLocked(f.closest(".tool"), "file");
+});
 document.addEventListener("click", function (e) {
-  var b = e.target.closest("[data-old], [data-oldsrc]"); if (!b) return;
-  unlock(b.closest("[data-lock]"), b.hasAttribute("data-old") ? "old:" + b.getAttribute("data-old") : "oldsrc:" + b.getAttribute("data-oldsrc"));
+  var b = e.target.closest("[data-get]"); if (b) getLocked(b.closest(".tool"), b.getAttribute("data-get"));
+  var q = e.target.closest("[data-ask]"); if (!q) return;
+  var el = q.closest(".tool"); setDetails(el.querySelector("[data-meta]"), true); el.querySelector("input[name=pw]").focus();
 });
 
-var active = "all";
-var qBox = document.getElementById("q"), tqBox = document.getElementById("tq");
+// ---- The password-protected tab ---------------------------------------------------------------
+function setUnlocked(pw) {
+  PW = pw;
+  $("gate").hidden = !!pw; $("unlocked").hidden = !pw;
+  $("private-list").innerHTML = pw ? ITEMS.map(function (a, i) { return a.group === "private" ? card(a, i) : ""; }).join("") : "";
+  $("gate-pw").value = ""; $("gate-msg").textContent = "";
+  renderFilters();
+}
+$("gate").addEventListener("submit", async function (e) {
+  e.preventDefault();
+  var box = $("gate-pw"), btn = e.target.querySelector("button"), msg = $("gate-msg"), pw = box.value;
+  if (!pw || btn.disabled) return;
+  btn.disabled = true; msg.classList.remove("bad"); msg.textContent = "Checking…";
+  try {
+    if (await passwordOpens(pw)) { setUnlocked(pw); $("relock").focus({ preventScroll: true }); return; }
+    msg.textContent = "Wrong password."; msg.classList.add("bad"); box.select();
+  } catch (err) {
+    msg.textContent = err instanceof TypeError ? "No connection. Check the internet and try again." : err.message; msg.classList.add("bad");
+  } finally { btn.disabled = false; }
+});
+$("relock").addEventListener("click", function () { setUnlocked(null); $("gate-pw").focus(); });
+
+// ---- List, tabs and search ---------------------------------------------------------------------
+var active = "all", qBox = $("q");
 // a tool matches when every typed word appears somewhere in its text (any order, start of a word or inside it)
 function matches(c, words) { var s = c.getAttribute("data-search"); return words.every(function (w) { return s.indexOf(w) !== -1; }); }
 function renderFilters() {
   var words = terms(qBox.value), cards = [].slice.call(document.querySelectorAll("#list .tool"));
-  var opts = [{ id: "all", label: "All" }].concat(GROUPS);
-  document.getElementById("filters").innerHTML = opts.map(function (o) {
+  $("filters").innerHTML = [{ id: "all", label: "All" }].concat(GROUPS).map(function (o) {
     var n = cards.filter(function (c) { return (o.id === "all" || c.getAttribute("data-group") === o.id) && matches(c, words); }).length;
     return '<button type="button" data-f="' + o.id + '" aria-pressed="' + (o.id === active) + '">' + esc(o.label) + ' <span class="n">' + n + '</span></button>';
-  }).join("");
+  }).join("") +
+    '<button type="button" data-f="private" aria-pressed="' + (active === "private") + '" title="Password protected">' + lockIcon(!!PW) + esc(PRIVATE_LABEL) + '</button>';
 }
 function applyFilter() {
-  var raw = qBox.value.trim(), words = terms(raw), shown = 0, hiddenByGroup = 0;
+  var raw = qBox.value.trim(), words = terms(raw), shown = 0, hiddenByGroup = 0, res = $("result"), priv = active === "private";
+  $("list").hidden = priv; $("private").hidden = !priv;
+  if (priv) { res.hidden = true; $("empty").hidden = true; renderFilters(); return; }
   document.querySelectorAll("#list .tool").forEach(function (c) {
     var a = ITEMS[+c.getAttribute("data-i")], hit = matches(c, words);
     var ok = hit && (active === "all" || c.getAttribute("data-group") === active);
     if (hit && !ok) hiddenByGroup++;
     c.hidden = !ok; if (ok) shown++;
-    c.querySelector("h3").innerHTML = mark(a.name, words);
-    c.querySelector(".desc").innerHTML = mark(a.desc, words);
+    c.querySelector(".name").innerHTML = mark(a.name, words);
+    c.querySelector(".desc").innerHTML = mark(summary(a), words);
+    c.querySelector(".full").innerHTML = mark(a.desc, words);
   });
-  var res = document.getElementById("result");
+  document.querySelectorAll("#list .group").forEach(function (g) { g.hidden = !g.querySelector(".tool:not([hidden])"); });
   res.hidden = !words.length;
   if (words.length) {
     res.innerHTML = (shown ? "<strong>" + shown + "</strong> tool" + (shown === 1 ? "" : "s") + " match" + (shown === 1 ? "es" : "") : (hiddenByGroup ? "Nothing in this category matches" : "No tools match")) +
@@ -712,37 +830,45 @@ function applyFilter() {
       (hiddenByGroup ? " &middot; <strong>" + hiddenByGroup + "</strong> " + (shown ? "more " : "") + "in other categories <button type=\"button\" class=\"linkbtn\" data-all>show all</button>" : "") +
       " &middot; <button type=\"button\" class=\"linkbtn\" data-clear>clear</button>";
   }
-  document.getElementById("empty").hidden = shown !== 0 || hiddenByGroup !== 0;
+  $("empty").hidden = shown !== 0 || hiddenByGroup !== 0;
   renderFilters();
 }
-function setQuery(v, from) {
-  if (from !== qBox) qBox.value = v;
-  if (tqBox && from !== tqBox) tqBox.value = v;
+function openTab(id) {
+  if (id === "private") qBox.value = "";
+  active = id; applyFilter();
+  var b = document.querySelector('#filters [data-f="' + id + '"]'), row = $("filters");
+  // keep the chosen tab in sight when the row scrolls sideways (phones)
+  if (b) row.scrollLeft = Math.max(0, b.offsetLeft - row.offsetLeft - 20);
+  return b;
+}
+function setQuery(v) {
+  qBox.value = v;
+  if (v && active === "private") active = "all";
   applyFilter();
 }
-// Jump so the results sit just under the sticky top bar. Instant scrollTo (not smooth scrollIntoView):
-// inside the App Store's embedded Apps Script frame smooth scrolling did not move the page.
+// Instant scrollTo (not smooth scrollIntoView): inside the App Store's embedded Apps Script frame
+// smooth scrolling did not move the page.
 function jumpToTools() {
-  var tools = document.getElementById("tools"), bar = document.querySelector(".topbar");
-  var off = tools.getBoundingClientRect().top - (bar ? bar.offsetHeight : 60) + 8;
+  var bar = document.querySelector(".topbar");
+  var off = $("tools").getBoundingClientRect().top - (bar ? bar.offsetHeight : 60) + 8;
   if (Math.abs(off) < 40) return;
   var before = window.scrollY;
-  window.scrollTo(0, before + off);
+  window.scrollTo({ top: before + off, behavior: "instant" });
   if (window.scrollY === before) { var se = document.scrollingElement || document.documentElement; se.scrollTop = before + off; }
 }
-document.getElementById("list").innerHTML = ITEMS.map(card).join("");
-try { var startQ = new URLSearchParams(location.search).get("q"); if (startQ) { qBox.value = startQ; if (tqBox) tqBox.value = startQ; } } catch (err) {}
-// the browser may refill either box after a reload: keep both showing the same query
-if (!qBox.value && tqBox && tqBox.value) qBox.value = tqBox.value;
-if (tqBox) tqBox.value = qBox.value;
+$("list").innerHTML = GROUPS.map(function (g) {
+  return '<div class="group"><h3>' + esc(g.label) + '</h3>' + ITEMS.map(function (a, i) { return a.group === g.id ? card(a, i) : ""; }).join("") + '</div>';
+}).join("");
+try { var startQ = new URLSearchParams(location.search).get("q"); if (startQ) qBox.value = startQ; } catch (err) {}
 applyFilter();
 if (startQ) jumpToTools();
+if (location.hash === "#private") { openTab("private"); jumpToTools(); }
 
 // ---- Older versions of the normal downloads ----------------------------------------------------
 // Read live from the public GitHub releases, so every release appears by itself and an archived one disappears.
 // If GitHub can not be reached the cards simply stay as they are.
 var REL_API = "https://api.github.com/repos/Abdalla0120/sada-installers/releases?per_page=100";
-function verOf(tag) { var m = /-v(.+)$/.exec(tag); return m ? { text: "v" + m[1], key: m[1] } : { text: "Release of " + tag.replace(/^v/, ""), key: "" }; }
+function verOf(tag) { var m = /-v(.+)$/.exec(tag); return m ? { text: m[1], key: m[1] } : { text: "Release of " + tag.replace(/^v/, ""), key: "" }; }
 // 1.10 is newer than 1.9; the old shared release (no product in its tag) is always the oldest
 function cmpVer(a, b) {
   if (!a || !b) return (a ? 1 : 0) - (b ? 1 : 0);
@@ -762,57 +888,46 @@ function addOlder(rels) {
       old.push({ v: v, url: TAG_REL + encodeURIComponent(r.tag_name) + "/" + encodeURIComponent(a.file), size: (as.size / 1048576).toFixed(1) + " MB",
         date: String(r.published_at || "").slice(0, 10), sha: /^sha256:[0-9a-f]{64}$/.test(as.digest || "") ? as.digest.slice(7) : "" });
     });
-    var el = document.querySelector('#list .tool[data-i="' + i + '"]');
+    var el = document.querySelector('#list .tool[data-i="' + i + '"] .more');
     if (!old.length || !el || el.querySelector(".older")) return;
     old.sort(function (p, q) { return cmpVer(q.v.key, p.v.key); });
-    el.insertAdjacentHTML("beforeend", '<details class="older older-open"><summary>Older versions (' + old.length + ')</summary><ul>' + old.map(function (o) {
-      return '<li><span class="older-v">' + esc(o.v.text) + ' <span class="size">' + esc(o.size) + (o.v.key && o.date ? " &middot; " + esc(o.date) : "") + '</span></span>' +
-        '<a class="lock-src" href="' + esc(o.url) + '" aria-label="Download ' + esc(a.name) + " " + esc(o.v.text) + '">Download</a>' +
+    el.insertAdjacentHTML("beforeend", '<details class="older"><summary>Older versions (' + old.length + ')</summary><ul>' + old.map(function (o) {
+      return '<li><span class="older-v">' + esc(o.v.text) + ' <span class="size">&middot; ' + esc(o.size) + (o.v.key && o.date ? " &middot; " + esc(o.date) : "") + '</span></span>' +
+        '<a class="linkbtn" href="' + esc(o.url) + '" aria-label="Download ' + esc(a.name) + " " + esc(o.v.text) + '">Download</a>' +
         (o.sha ? '<code class="older-sha" title="SHA-256">' + esc(o.sha) + '</code>' : '') + '</li>';
     }).join("") + '</ul><p class="older-note">Older versions miss later fixes, including security fixes.</p></details>');
   });
 }
 try { fetch(REL_API).then(function (r) { return r.ok ? r.json() : []; }).then(addOlder).catch(function () {}); } catch (err) {}
 
-document.getElementById("filters").addEventListener("click", function (e) {
+$("filters").addEventListener("click", function (e) {
   var b = e.target.closest("[data-f]"); if (!b) return;
-  active = b.getAttribute("data-f"); applyFilter();
+  b = openTab(b.getAttribute("data-f"));   // the row was drawn again: put the focus back
+  if (b) b.focus({ preventScroll: true });
 });
-qBox.addEventListener("input", function () { setQuery(qBox.value, qBox); });
-var lastTop = "";
-if (tqBox) tqBox.addEventListener("input", function () {
-  var was = lastTop; lastTop = tqBox.value;
-  setQuery(tqBox.value, tqBox);
-  if (tqBox.value && !was) jumpToTools();   // first letter typed: show the results
-});
-if (tqBox) tqBox.addEventListener("keydown", function (e) { if (e.key === "Enter") jumpToTools(); });
-[qBox, tqBox].forEach(function (b) {
-  if (b) b.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") { setQuery("", null); b.blur(); }
-    if (e.key === "Enter") { var first = document.querySelector("#list .tool:not([hidden]) .btn-primary, #list .tool:not([hidden]) input"); if (first) first.focus(); }
-  });
+qBox.addEventListener("input", function () { setQuery(qBox.value); });
+qBox.addEventListener("keydown", function (e) {
+  if (e.key === "Escape") { setQuery(""); qBox.blur(); }
+  if (e.key === "Enter") { var first = document.querySelector("#list .tool:not([hidden]) .btn"); if (first) first.focus(); }
 });
 document.addEventListener("click", function (e) {
-  if (e.target.closest("[data-clear]")) { setQuery("", null); qBox.focus(); }
-  if (e.target.closest("[data-all]")) { active = "all"; applyFilter(); }
+  if (e.target.closest("[data-clear]")) { setQuery(""); qBox.focus(); }
+  if (e.target.closest("[data-all]")) openTab("all");
 });
 // "/" jumps to search from anywhere on the page
 document.addEventListener("keydown", function (e) {
   if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
   var t = e.target; if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
-  e.preventDefault();
-  if (tqBox && tqBox.offsetParent !== null) tqBox.focus();
-  else { document.getElementById("tools").scrollIntoView(); qBox.focus(); }
+  e.preventDefault(); jumpToTools(); qBox.focus({ preventScroll: true });
 });
-document.getElementById("list").addEventListener("click", function (e) {
+function setDetails(btn, open) {
+  $(btn.getAttribute("data-meta")).hidden = !open; btn.setAttribute("aria-expanded", String(open));
+  btn.textContent = open ? "Hide details" : "Details";
+}
+document.addEventListener("click", function (e) {
   var t = e.target.closest("[data-meta]");
-  if (t) {
-    var m = document.getElementById(t.getAttribute("data-meta"));
-    m.hidden = !m.hidden; t.setAttribute("aria-expanded", String(!m.hidden));
-    t.textContent = m.hidden ? "Install details" : "Hide details";
-    return;
-  }
-  var b = e.target.closest(".copy"); if (!b) return;
+  if (t) { setDetails(t, t.getAttribute("aria-expanded") !== "true"); return; }
+  var b = e.target.closest("[data-sha]"); if (!b) return;
   var code = b.previousElementSibling;
   function done() { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1500); }
   function fallback() {
@@ -823,7 +938,10 @@ document.getElementById("list").addEventListener("click", function (e) {
 // In-page links scroll here instead of navigating, so they also work inside the store's embedded frame.
 document.addEventListener("click", function (e) {
   var a = e.target.closest('a[href^="#"]'); if (!a) return;
-  var el = document.getElementById(a.getAttribute("href").slice(1)); if (!el) return;
+  var id = a.getAttribute("href").slice(1);
+  if (id === "private") { e.preventDefault(); openTab("private"); jumpToTools(); if (!PW) $("gate-pw").focus({ preventScroll: true }); return; }
+  var el = $(id); if (!el) return;
+  if (id === "tools" && active === "private") openTab("all");
   e.preventDefault(); el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 });
 </script>
