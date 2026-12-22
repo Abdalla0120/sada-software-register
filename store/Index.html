@@ -400,12 +400,12 @@ footer a:hover { color: var(--fg); }
       <div class="section-head"><h2 id="faq-h">Questions</h2></div>
       <div class="faq">
         <div>
-          <details><summary>Where are the files installed?</summary><p>Revit add-ins go to <code>%APPDATA%\Autodesk\Revit\Addins\&lt;year&gt;</code>. The ETABS Toolkit, Column Studio, File Renamer Pro, SD Labeller and Lisp Injector go to <code>%LOCALAPPDATA%\Programs</code>. CSI AI Chat goes to <code>%LOCALAPPDATA%\SADA\CsiMcp</code>. Lisp Bar is an AutoCAD add-in in <code>%APPDATA%\Autodesk\ApplicationPlugins</code>. Struct Helper PC is portable and runs from wherever you unzip it.</p></details>
+          <details><summary>Where are the files installed?</summary><p>Revit add-ins go to <code>%APPDATA%\Autodesk\Revit\Addins\&lt;year&gt;</code>. The ETABS Toolkit, Column Studio, File Renamer Pro, SD Labeller and Lisp Injector go to <code>%LOCALAPPDATA%\Programs</code>. CSI AI Chat goes to <code>%LOCALAPPDATA%\SADA\CsiMcp</code>, Navis AI Chat to <code>%LOCALAPPDATA%\SADA\NavisMcp</code> and the Navisworks Plugins folder. Lisp Bar is an AutoCAD add-in in <code>%APPDATA%\Autodesk\ApplicationPlugins</code>. Struct Helper PC is portable and runs from wherever you unzip it.</p></details>
           <details><summary>How do I update a tool?</summary><p>Download the newer setup file and run it over the old version. Your activation key and settings are kept.</p></details>
           <details><summary>How do I remove a tool?</summary><p>Open Windows Settings, then Apps, then Installed apps. Find the SADA tool and choose Uninstall. Close Revit first.</p></details>
         </div>
         <div>
-          <details><summary>Which tools need an activation key?</summary><p>Struct, Steel and Arch are activated separately. The Parapet Tool uses the Struct key. The ETABS Toolkit, CSI AI Chat, Column Studio, File Renamer Pro, SD Labeller, Lisp Injector, Lisp Bar and the Struct Helper apps need no key.</p></details>
+          <details><summary>Which tools need an activation key?</summary><p>Struct, Steel and Arch are activated separately. The Parapet Tool uses the Struct key. The ETABS Toolkit, CSI AI Chat, Navis AI Chat, Column Studio, File Renamer Pro, SD Labeller, Lisp Injector, Lisp Bar and the Struct Helper apps need no key.</p></details>
           <details><summary>Why does Windows SmartScreen warn me?</summary><p>SmartScreen warns about setup files that are not yet widely downloaded. Choose More info, then Run anyway. You can confirm the file is genuine by checking its SHA-256, shown under Details on each tool.</p></details>
           <details><summary>How do I check a download?</summary><p>In PowerShell run <code>Get-FileHash .\SetupFile.exe</code>. The hash it prints must match the SHA-256 listed for that tool.</p></details>
         </div>
@@ -444,6 +444,7 @@ ICONS.lisp = '<path d="M8 4l7.5 16M11.5 11.5L6 20" stroke="currentColor" stroke-
 ICONS.lecture = '<path d="M3 12h1.5M6 9v6M9 6v12M12 9.5v5M15 4v16M18 8v8M21 12h-.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';
 ICONS.browser = '<circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.9 5.2 3.9 8.5s-1.3 6.1-3.9 8.5c-2.6-2.4-3.9-5.2-3.9-8.5s1.3-6.1 3.9-8.5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
 ICONS.colstudio = '<path d="M3 8h18M3 16h18M8 3v18M16 3v18" stroke="currentColor" stroke-width="1.3" stroke-dasharray="2.5 2" stroke-linecap="round"/><rect x="5.5" y="5.5" width="5" height="5" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="13.5" width="5" height="5" rx="0.5" fill="currentColor"/>';
+ICONS.navis = '<rect x="3" y="7" width="11" height="11" stroke="currentColor" stroke-width="1.8"/><rect x="10" y="3" width="11" height="11" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/>';
 var GROUPS = [
   { id: "revit", label: "Revit add-ins" },
   { id: "analysis", label: "Analysis" },
@@ -466,6 +467,10 @@ var ITEMS = [
     desc: "Places parapet posts and beams along the parapet walls of a linked architectural model. Uses your Struct activation key.",
     compat: ["Revit 2023 to 2025"], where: "%APPDATA%\\Autodesk\\Revit\\Addins\\<year>\\SADAParapetTool",
     sha: "90208db74f43f3fd105e02c3d8beaf620ab013e65c4864d1aafa5bd3f95dcfc5" },
+  { name: "SADA Navis AI Chat", group: "revit", icon: "navis", kind: "AI add-in for Navisworks clashes, linked to Revit (beta)", file: "SADA_Navis_MCP_Setup.exe", size: "2.1 MB", version: "1.0.0",
+    desc: "Claude, OpenAI Codex or Google Gemini inside Navisworks Manage 2025, built for structural engineers. It sets up structural clash tests (structure against ducts, pipes, cable trays, walls and more) and runs them. It ranks every clash by structural risk: a column cut, a beam opening deeper than a third of the beam or close to a support, a slab opening in the punching zone near a column, a shear-wall boundary, and structure-on-structure modelling overlaps. It can assign, comment, colour and export clash reports (Excel CSV, HTML with pictures). Send to Revit places red spheres at the clash points in Revit 2023 or 2024 (SADA Clash tab), each with its structural verdict, and Show in Navisworks takes you back to the same clash. Read only until you choose Allow changes. Also works with Claude Code and other AI apps through SADA AI Bridge. Beta: not yet tested on every project.",
+    compat: ["Navisworks Manage 2025", "Revit 2023 / 2024"], where: "%LOCALAPPDATA%\\SADA\\NavisMcp and %APPDATA%\\Autodesk Navisworks Manage 2025\\Plugins",
+    sha: "b0d2f3ee69a4bb99f6be79eb40577ccf8784b2f9a160a9153a376b0979b139ff", tag: "navismcp-v1.0.0", badge: "New" },
   { name: "SADA ETABS Toolkit", group: "analysis", icon: "etabs", kind: "Windows app for ETABS", file: "SADA_ETABS_Toolkit_Setup.exe", size: "2.1 MB", version: "1.1.0",
     desc: "Works with a running ETABS model or a .s2k file. Builds slabs from beam bays and fixes beams that look connected but are not. New in 1.1: an AI Chat button that opens SADA CSI AI Chat (separate download) for the model you have open.",
     compat: ["ETABS 18 to 22+", "SAP2000 .s2k"], where: "%LOCALAPPDATA%\\Programs\\SADA ETABS Toolkit",
@@ -478,6 +483,10 @@ var ITEMS = [
     desc: "Checks structural columns between the ETABS model (.e2k), Revit and the drawings: every column type from ETABS to Excel and PDF, all-floor column plans, Revit columns matched to ETABS with the problem columns located, what changed between two ETABS models, old vs new column schedule PDFs marked with revision clouds and WAS / NOW boxes, and the drawn column table (DXF) checked against ETABS. ETABS and Revit do not need to be open.",
     compat: ["Windows 10 / 11", "ETABS .e2k"], where: "%LOCALAPPDATA%\\Programs\\SADA Column Studio",
     sha: "a979d6aa9fd7e875779ec1fb067160efa9ebe93d0a6710796086ca7568be0921", tag: "colstudio-v0.3.1", badge: "New" },
+  { name: "SADA SAFE Helper", group: "analysis", icon: "etabs", kind: "Windows app for ETABS to SAFE (beta)", file: "SADA_SAFE_Helper_Setup.exe", size: "2.0 MB", version: "0.1.0",
+    desc: "Runs the ETABS to SAFE routine on the models you have open, one button per step: adds the Envelope working combo in ETABS, imports the .f2k into SAFE, sets the 0.5 m automatic mesh, ACI 318-19 slab covers of 25 mm and the cracking minimum ratios, builds the IMM ALL, SUSTAINED ALL and LONG TERM cracked load cases with the LONG TERM DEFLECTION combo, then runs SAFE and reports punching shear (ratio below 1), bearing under the envelope and deflection. Works on Windows 7 with .NET 4.8, so it installs straight into the virtual machine where ETABS and SAFE run. Every step writes what it changed to a log. Beta, built for SAFE 20.3: start with a copy of your model.",
+    compat: ["SAFE 20.3", "ETABS 20.3+", "Windows 7 SP1+"], where: "%LOCALAPPDATA%\\SADA\\SafeHelper\\bin",
+    sha: "b490ba6d5380dc95a5d9e8fff0e5455b1c72458f82e33ef408e3d42abe593e16", tag: "safehelper-v0.1.0", badge: "New" },
   { name: "SADA LecturePure", group: "apps", icon: "lecture", kind: "Windows app for lecture recordings", file: "SADA_LecturePure_Setup.exe", size: "97.2 MB", version: "1.1.0",
     desc: "Cleans lecture recordings (audio or video files): AI removal of noise and room echo, optional background-music removal, locks onto the lecturer's voice and lowers other talkers, evens out a distant voice and can shorten long pauses. Compare original and cleaned with A/B playback at up to 2x speed without the chipmunk voice. The AI models run offline on your PC.",
     compat: ["Windows 10 / 11 (64-bit)"], where: "%LOCALAPPDATA%\\Programs\\SADA LecturePure",
@@ -572,8 +581,10 @@ var TAGS = {
   "SADA Arch Toolbox": "architecture rooms finishes doors windows marks elevations sheets walls cad lines excel enlarged plans model health",
   "SADA Parapet Tool": "parapet posts beams roof linked model",
   "SADA ETABS Toolkit": "etabs sap2000 s2k slabs beams bays connectivity analysis model ai chat",
+  "SADA Navis AI Chat": "navisworks navis clash clashes clash detective revit red balls spheres coordination mep structural beam column slab opening sleeve punching ai chat claude codex gemini mcp",
   "SADA CSI AI Chat": "etabs sap2000 safe csi ai chat claude codex gemini mcp warnings results drift punching scenario what if mimic checkpoint",
   "SADA Column Studio": "columns column etabs e2k revit schedule pdf revision clouds compare table dxf types mapping changes plans",
+  "SADA SAFE Helper": "safe etabs f2k export import slab raft foundation mesh cover aci 318-19 cracking cracked deflection long term sustained immediate creep shrinkage punching shear bearing soil pressure envelope working combo windows 7 vm",
   "SADA SD Labeller": "autocad key plan column sheet sd rft pdf lisp autolisp labels text tower",
   "SADA Lisp Injector": "autocad lisp autolisp lsp fas vlx routines commands favourite favourites favorite favorites autoload auto load startup appload acaddoc every drawing search description virus civil 3d",
   "SADA Lisp Bar": "autocad lisp autolisp lsp fas vlx add-in addin plugin ribbon tab buttons palette toolbar studio commands routines description macro ai claude codex gemini mcp bridge chatgpt assistant chat title block pdf hatch layout viewport xref import clipboard copy paste excel autorebar rebar colrft",
@@ -592,8 +603,10 @@ var SUMMARY = {
   "SADA Arch Toolbox": "Rooms, finishes, door and window marks, wall and room dimensions, interior elevations, sheets and model health.",
   "SADA Parapet Tool": "Places parapet posts and beams along the parapet walls of a linked architectural model. Uses your Struct activation key.",
   "SADA ETABS Toolkit": "Builds slabs from beam bays and fixes beams that look connected but are not, in a running ETABS model or a .s2k file.",
+  "SADA Navis AI Chat": "An AI assistant in Navisworks that runs structural clash tests, ranks clashes by structural risk and puts them in Revit as red balls.",
   "SADA CSI AI Chat": "An AI assistant beside ETABS, SAP2000 or SAFE that reads results, explains warnings and compares scenarios on a copy. Read only until you allow changes.",
   "SADA Column Studio": "Compares structural columns between the ETABS model, Revit and the drawings, and marks schedule changes with revision clouds.",
+  "SADA SAFE Helper": "Runs the ETABS to SAFE routine on your open models: mesh, covers, cracked deflection cases, then punching, bearing and deflection checks. Works in a Windows 7 VM.",
   "SADA LecturePure": "Cleans lecture recordings: removes noise, echo and background music, and evens out the lecturer’s voice. Runs offline.",
   "SADA Browser": "A light web browser that puts unused tabs to sleep to save memory, with ad, tracker and pop-up blocking built in.",
   "SADA SD Labeller": "Writes the SD sheet number under every column on a tower key plan, read straight from the SD sheet PDFs.",
