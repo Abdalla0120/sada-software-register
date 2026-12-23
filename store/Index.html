@@ -400,12 +400,12 @@ footer a:hover { color: var(--fg); }
       <div class="section-head"><h2 id="faq-h">Questions</h2></div>
       <div class="faq">
         <div>
-          <details><summary>Where are the files installed?</summary><p>Revit add-ins go to <code>%APPDATA%\Autodesk\Revit\Addins\&lt;year&gt;</code>. The ETABS Toolkit, Column Studio, File Renamer Pro, SD Labeller and Lisp Injector go to <code>%LOCALAPPDATA%\Programs</code>. CSI AI Chat goes to <code>%LOCALAPPDATA%\SADA\CsiMcp</code>, Navis AI Chat to <code>%LOCALAPPDATA%\SADA\NavisMcp</code> and the Navisworks Plugins folder. Lisp Bar is an AutoCAD add-in in <code>%APPDATA%\Autodesk\ApplicationPlugins</code>. Struct Helper PC is portable and runs from wherever you unzip it.</p></details>
+          <details><summary>Where are the files installed?</summary><p>Revit add-ins go to <code>%APPDATA%\Autodesk\Revit\Addins\&lt;year&gt;</code>. The ETABS Toolkit, Column Studio, ColRFT Studio, File Renamer Pro, SD Labeller and Lisp Injector go to <code>%LOCALAPPDATA%\Programs</code>. CSI AI Chat goes to <code>%LOCALAPPDATA%\SADA\CsiMcp</code>, Navis AI Chat to <code>%LOCALAPPDATA%\SADA\NavisMcp</code> and the Navisworks Plugins folder. Lisp Bar and the ColRFT add-in go to <code>%APPDATA%\Autodesk\ApplicationPlugins</code>. Struct Helper PC is portable and runs from wherever you unzip it.</p></details>
           <details><summary>How do I update a tool?</summary><p>Download the newer setup file and run it over the old version. Your activation key and settings are kept.</p></details>
           <details><summary>How do I remove a tool?</summary><p>Open Windows Settings, then Apps, then Installed apps. Find the SADA tool and choose Uninstall. Close Revit first.</p></details>
         </div>
         <div>
-          <details><summary>Which tools need an activation key?</summary><p>Struct, Steel and Arch are activated separately. The Parapet Tool uses the Struct key. The ETABS Toolkit, CSI AI Chat, Navis AI Chat, Column Studio, File Renamer Pro, SD Labeller, Lisp Injector, Lisp Bar and the Struct Helper apps need no key.</p></details>
+          <details><summary>Which tools need an activation key?</summary><p>Struct, Steel and Arch are activated separately. The Parapet Tool uses the Struct key. The ETABS Toolkit, CSI AI Chat, Navis AI Chat, Column Studio, ColRFT Studio, File Renamer Pro, SD Labeller, Lisp Injector, Lisp Bar and the Struct Helper apps need no key.</p></details>
           <details><summary>Why does Windows SmartScreen warn me?</summary><p>SmartScreen warns about setup files that are not yet widely downloaded. Choose More info, then Run anyway. You can confirm the file is genuine by checking its SHA-256, shown under Details on each tool.</p></details>
           <details><summary>How do I check a download?</summary><p>In PowerShell run <code>Get-FileHash .\SetupFile.exe</code>. The hash it prints must match the SHA-256 listed for that tool.</p></details>
         </div>
@@ -444,6 +444,7 @@ ICONS.lisp = '<path d="M8 4l7.5 16M11.5 11.5L6 20" stroke="currentColor" stroke-
 ICONS.lecture = '<path d="M3 12h1.5M6 9v6M9 6v12M12 9.5v5M15 4v16M18 8v8M21 12h-.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';
 ICONS.browser = '<circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.9 5.2 3.9 8.5s-1.3 6.1-3.9 8.5c-2.6-2.4-3.9-5.2-3.9-8.5s1.3-6.1 3.9-8.5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>';
 ICONS.colstudio = '<path d="M3 8h18M3 16h18M8 3v18M16 3v18" stroke="currentColor" stroke-width="1.3" stroke-dasharray="2.5 2" stroke-linecap="round"/><rect x="5.5" y="5.5" width="5" height="5" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="13.5" width="5" height="5" rx="0.5" fill="currentColor"/>';
+ICONS.colrft = '<rect x="4" y="4" width="16" height="16" rx="1" stroke="currentColor" stroke-width="1.8"/><rect x="7" y="7" width="10" height="10" rx="1.5" stroke="currentColor" stroke-width="1.3"/><circle cx="8.8" cy="8.8" r="1.2" fill="currentColor"/><circle cx="15.2" cy="8.8" r="1.2" fill="currentColor"/><circle cx="8.8" cy="15.2" r="1.2" fill="currentColor"/><circle cx="15.2" cy="15.2" r="1.2" fill="currentColor"/>';
 ICONS.navis = '<rect x="3" y="7" width="11" height="11" stroke="currentColor" stroke-width="1.8"/><rect x="10" y="3" width="11" height="11" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/>';
 var GROUPS = [
   { id: "revit", label: "Revit add-ins" },
@@ -495,6 +496,10 @@ var ITEMS = [
     desc: "A light web browser on Microsoft Edge’s engine, for when Chrome eats your memory. Tabs you aren’t looking at go to sleep after 30 seconds and are unloaded after 10 minutes: about 60% less memory than Chrome with 10 tabs open. Ads, trackers and pop-ups are blocked with the EasyList, uBlock and AdGuard lists built in, downloads and videos go straight to SADA Download, and bookmarks import from Chrome. Tab groups, history, per-site settings, saved passwords behind Windows Hello. No Google sign-in, sync or extensions.",
     compat: ["Windows 10 / 11 (64-bit)", "WebView2 Runtime"], where: "%LOCALAPPDATA%\\Programs\\SADA Browser",
     sha: "cbe98ee6e838f8b41776b530a968bfe8140d142138573a49b8c22092a9f82439", tag: "browser-v1.0.0", badge: "New" },
+  { name: "SADA ColRFT Studio", group: "apps", icon: "colrft", kind: "Windows app and AutoCAD add-in for column rebar", file: "SADA_ColRFT_Studio_Setup.exe", size: "2.1 MB", version: "1.0.0",
+    desc: "For offices that detail columns with the COLRFT AutoLISP routine: open your own COLRFT.lsp (not included) and see every column detail without AutoCAD. The app runs the LISP itself, so the preview is what AutoCAD draws. It shows how each bar length is worked out, lets you try another level, drop or slab, colours the key plan, makes the bar schedule with a 12 m cutting list, works out new levels from a survey DXF, compares two LISP revisions and lists what to check. Output to PDF, Excel and DWG. The AutoCAD add-in draws the details with your LISP and real AutoRebar bars, and checks drawings already made: details whose level or bars no longer match the LISP are listed, one click away. Your LISP file is never changed. The add-in was tested in AutoCAD 2024.",
+    compat: ["Windows 10 / 11", "AutoCAD 2021 – 2024", "Your own COLRFT.lsp"], where: "%LOCALAPPDATA%\\Programs\\SADA ColRFT Studio",
+    sha: "2242dad0dec0831d945d51474ab059f7159fbe15d4f8a07701da5e65dbefa60c", tag: "colrft-v1.0.0", badge: "New" },
   { name: "SADA SD Labeller", group: "apps", icon: "sdlabel", kind: "Windows app for AutoCAD key plans", file: "SADA_SD_Labeller_Setup.exe", size: "2.1 MB", version: "0.2.1",
     desc: "Writes the SD sheet number under every column on a tower key plan. Reads the column tables straight from the SD sheet PDFs (one PDF per sheet or a combined set), matches each row to the grids and columns of the key plan, and makes one AutoLISP command that places all the texts. Anything doubtful goes on a separate red layer to check.",
     compat: ["Windows 10 / 11", "AutoCAD 2023+"], where: "%LOCALAPPDATA%\\Programs\\SADA SD Labeller",
@@ -585,6 +590,7 @@ var TAGS = {
   "SADA CSI AI Chat": "etabs sap2000 safe csi ai chat claude codex gemini mcp warnings results drift punching scenario what if mimic checkpoint",
   "SADA Column Studio": "columns column etabs e2k revit schedule pdf revision clouds compare table dxf types mapping changes plans",
   "SADA SAFE Helper": "safe etabs f2k export import slab raft foundation mesh cover aci 318-19 cracking cracked deflection long term sustained immediate creep shrinkage punching shear bearing soil pressure envelope working combo windows 7 vm",
+  "SADA ColRFT Studio": "colrft colgf coltc colsch autocad lisp autolisp column columns rebar reinforcement rft autorebar bar schedule bbs cutting list ties stirrups hooks lap couplers key plan survey levels dxf revision check addin add-in palette excel pdf dwg",
   "SADA SD Labeller": "autocad key plan column sheet sd rft pdf lisp autolisp labels text tower",
   "SADA Lisp Injector": "autocad lisp autolisp lsp fas vlx routines commands favourite favourites favorite favorites autoload auto load startup appload acaddoc every drawing search description virus civil 3d",
   "SADA Lisp Bar": "autocad lisp autolisp lsp fas vlx add-in addin plugin ribbon tab buttons palette toolbar studio commands routines description macro ai claude codex gemini mcp bridge chatgpt assistant chat title block pdf hatch layout viewport xref import clipboard copy paste excel autorebar rebar colrft",
@@ -609,6 +615,7 @@ var SUMMARY = {
   "SADA SAFE Helper": "Runs the ETABS to SAFE routine on your open models: mesh, covers, cracked deflection cases, then punching, bearing and deflection checks. Works in a Windows 7 VM.",
   "SADA LecturePure": "Cleans lecture recordings: removes noise, echo and background music, and evens out the lecturer’s voice. Runs offline.",
   "SADA Browser": "A light web browser that puts unused tabs to sleep to save memory, with ad, tracker and pop-up blocking built in.",
+  "SADA ColRFT Studio": "Shows every column detail of your own COLRFT.lsp without AutoCAD, with bar schedule, levels and revisions. The AutoCAD add-in draws them and checks finished drawings.",
   "SADA SD Labeller": "Writes the SD sheet number under every column on a tower key plan, read straight from the SD sheet PDFs.",
   "SADA Lisp Injector": "Search your LISP folders by name, command or purpose, and load your favourites into every drawing you open.",
   "SADA Lisp Bar": "Your LISP routines as AutoCAD ribbon buttons and a tools palette, with an AI assistant that can read and edit the drawing when you allow it.",
