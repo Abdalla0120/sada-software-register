@@ -251,6 +251,7 @@ footer a:hover { color: var(--fg); }
     </a>
     <nav class="nav" aria-label="Page sections">
       <a href="#tools" class="keep">Tools</a>
+      <a href="https://abdalla0120.github.io/sada-installers/pdf.html" class="keep">PDF tools</a>
       <a href="#private">Browser &amp; Download</a>
       <a href="#install">Installation</a>
       <a href="#faq">FAQ</a>
@@ -346,7 +347,7 @@ footer a:hover { color: var(--fg); }
     <div class="container">
       <div class="section-head">
         <h2 id="tools-h">Tools</h2>
-        <p>Download a setup file, run it, and the tool appears in Revit the next time it starts.</p>
+        <p>Download a setup file, run it, and the tool appears in Revit the next time it starts. To combine, convert, split or sign PDFs with nothing to install, open the <a href="https://abdalla0120.github.io/sada-installers/pdf.html">PDF tools</a>.</p>
       </div>
       <div class="controls">
         <div class="tabs" role="group" aria-label="Tool categories" id="filters"></div>
@@ -418,6 +419,7 @@ footer a:hover { color: var(--fg); }
   <div class="container">
     <span>&copy; 2026 SADA Engineering</span>
     <nav aria-label="Other SADA pages" id="foot-links">
+      <a href="https://abdalla0120.github.io/sada-installers/pdf.html">PDF tools</a>
       <a href="https://abdalla0120.github.io/sada-installers/">Installers and checksums</a>
       <a href="https://github.com/Abdalla0120/sada-installers/releases">All releases</a>
     </nav>
@@ -552,10 +554,10 @@ var ITEMS = [
     desc: "Claude, OpenAI Codex or Google Gemini beside your 3ds Max scene (2020 or later). It can look at the scene, list what is in it, find the heaviest objects and common problems, and — only when you choose Allow changes — model, place, clone, transform, texture, light, set up cameras and run a test render. Each change is one Ctrl+Z. It reads and writes files you name, and imports and exports. At the Unlimited level it may also write and run MAXScript, until the chat closes. A tiny add-on loads inside 3ds Max when it starts; nothing else in your 3ds Max is changed. Needs a SADA activation key (the Struct key works). Beta: tested against a stand-in, not yet inside every real 3ds Max build, so work on a copy of your scene first.",
     compat: ["3ds Max 2020 to 2026 (64-bit)"], where: "%LOCALAPPDATA%\\SADA\\MaxMcp",
     sha: "66cf0b195da785c16beacd7314bcd2a4cf55a6ebab020503f4cde399ca1c1f3d", tag: "maxmcp-v1.0.0", badge: "New" },
-  { name: "SADA Photoshop AI Chat", group: "apps", icon: "ps", kind: "AI add-in for Photoshop (beta)", file: "SADA_Photoshop_MCP_Setup.exe", size: "2.3 MB", version: "1.0.0",
-    desc: "Claude, OpenAI Codex or Google Gemini beside the document open in Photoshop (2020 or later). It can read the document, list layers, check it for problems (missing fonts, low resolution, text off the canvas) and — only when you choose Allow changes — work on it: create and edit layers, text, shapes, masks, adjustment layers, filters, selections (including Select Subject) and layer styles. Each change is one step in the History panel. It can place files, export and save, and run the same steps over many pictures at once without changing the originals. There is no Generative Fill, which would spend your Adobe credits. At the Unlimited level it may write and run Photoshop scripts, until the chat closes. Nothing is installed inside Photoshop. Needs a SADA activation key (the Struct key works). Beta: tested against a stand-in, not yet with every real Photoshop build, so work on a copy of your document first.",
-    compat: ["Photoshop 2020 to 2026 (64-bit)"], where: "%LOCALAPPDATA%\\SADA\\PsMcp",
-    sha: "4b955d3a2aea577106c5a4ae19c0528ec66a9713453b17017a3c5e749ab2c3c5", tag: "psmcp-v1.0.0", badge: "New" }
+  { name: "SADA Photoshop AI Chat", group: "apps", icon: "ps", kind: "AI add-in for Photoshop (beta)", file: "SADA_Photoshop_MCP_Setup.exe", size: "2.3 MB", version: "1.0.1",
+    desc: "Claude, OpenAI Codex or Google Gemini beside the document open in Photoshop (2018 or later). It can read the document, list layers, check it for problems (missing fonts, low resolution, text off the canvas) and — only when you choose Allow changes — work on it: create and edit layers, text, shapes, masks, adjustment layers, filters, selections (including Select Subject) and layer styles. Each change is one step in the History panel. It can place files, export and save, and run the same steps over many pictures at once without changing the originals. There is no Generative Fill, which would spend your Adobe credits. At the Unlimited level it may write and run Photoshop scripts, until the chat closes. Nothing is installed inside Photoshop. Needs a SADA activation key (the Struct key works). Beta: tested against a stand-in, not yet with every real Photoshop build, so work on a copy of your document first.",
+    compat: ["Photoshop 2018 to 2026 (64-bit)"], where: "%LOCALAPPDATA%\\SADA\\PsMcp",
+    sha: "5d28278f653a4b3b6cd1034984c7e8c4b04a4b314c2041df607279544b76f21d", tag: "psmcp-v1.0.1", badge: "New" }
 ];
 // Password-protected downloads, newest version first; the newest 3 stay on the site.
 // Written by release-tools\Publish-LockedDownload.ps1: keep it plain JSON between the markers.
